@@ -1,601 +1,234 @@
-
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="description" content="Portfolio professionnel de Steve Bouesseu, étudiant en génie électrique à l'ÉTS Montréal. Projets en électronique, PCB, simulation et systèmes embarqués.">
-
-    <meta name="author" content="Steve Bouesseu">
-    <meta name="theme-color" content="#070d19">
-
-    <title>Steve Bouesseu | Portfolio Génie Électrique</title>
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/script.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio de Steve Bouesseu, étudiant en génie électrique à l'ÉTS Montréal. Projets en électronique, conception PCB, CAO, systèmes embarqués et instrumentation.">
+  <meta name="theme-color" content="#08111f">
+  <title>Steve Bouesseu | Portfolio — Génie électrique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
 </head>
-
 <body>
-
-    <div id="scroll-progress"></div>
-
-    <!-- NAVIGATION -->
-    <header class="site-header">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
-
-            <a href="#accueil" class="text-lg font-bold tracking-wider text-white">
-                STEVE <span class="text-cyan-400">BOUESSEU</span>
-            </a>
-
-            <nav class="hidden md:flex gap-7 text-sm">
-                <a href="#accueil" class="nav-link">Accueil</a>
-                <a href="#apropos" class="nav-link">À propos</a>
-                <a href="#projets" class="nav-link">Projets</a>
-                <a href="#competences" class="nav-link">Compétences</a>
-                <a href="#formation" class="nav-link">Formation</a>
-                <a href="#contact" class="nav-link">Contact</a>
-            </nav>
-
-            <div class="flex items-center gap-3">
-                <button id="theme-toggle" class="theme-toggle"
-                    aria-label="Passer au mode clair"
-                    title="Changer le thème">
-                    ☀
-                </button>
-
-                <a href="cv.pdf" target="_blank" rel="noopener"
-                   class="btn-primary text-sm">
-                    Mon CV
-                </a>
-
-                <button id="mobile-menu-btn"
-                    class="md:hidden text-2xl"
-                    aria-label="Ouvrir le menu"
-                    aria-expanded="false">
-                    ☰
-                </button>
-            </div>
-        </div>
-
-        <nav id="mobile-menu" class="mobile-menu hidden md:hidden">
-            <a href="#accueil" class="mobile-link">Accueil</a>
-            <a href="#apropos" class="mobile-link">À propos</a>
-            <a href="#projets" class="mobile-link">Projets</a>
-            <a href="#competences" class="mobile-link">Compétences</a>
-            <a href="#formation" class="mobile-link">Formation</a>
-            <a href="#contact" class="mobile-link">Contact</a>
-        </nav>
-    </header>
-
-    <main>
-
-        <!-- ACCUEIL -->
-        <section id="accueil" class="hero max-w-6xl mx-auto px-6 py-24 md:py-32">
-
-            <div class="hero-badge">
-                <span>●</span>
-                ÉTUDIANT EN GÉNIE ÉLECTRIQUE · ÉTS MONTRÉAL
-            </div>
-
-            <h1 class="hero-title mt-7 mb-5">
-                Concevoir, simuler et donner vie aux
-                <span class="gradient-text">systèmes électriques.</span>
-            </h1>
-
-            <div class="typing-line">
-                <span id="typing-text"></span>
-                <span class="typing-cursor"></span>
-            </div>
-
-            <p class="text-secondary max-w-2xl text-lg mt-7 mb-9">
-                Passionné par l'ingénierie électrique, l'électronique
-                et les technologies, je développe mes compétences
-                dans la conception matérielle, les systèmes embarqués,
-                l'instrumentation et l'automatisation.
-            </p>
-
-            <div class="flex flex-wrap gap-4">
-                <a href="#projets" class="btn-primary">
-                    Découvrir mes projets
-                </a>
-
-                <a href="#contact" class="btn-secondary">
-                    Me contacter
-                </a>
-
-                <a href="https://github.com/" target="_blank"
-                   rel="noopener" class="btn-secondary">
-                    GitHub
-                </a>
-            </div>
-
-            <div class="hero-stats grid grid-cols-2 md:grid-cols-3 gap-5 mt-16">
-                <div>
-                    <strong>ÉTS</strong>
-                    <span>Montréal</span>
-                </div>
-                <div>
-                    <strong>Génie</strong>
-                    <span>Électrique</span>
-                </div>
-                <div>
-                    <strong>PCB</strong>
-                    <span>Conception électronique</span>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- À PROPOS -->
-        <section id="apropos" class="section reveal">
-            <div class="max-w-6xl mx-auto px-6">
-
-                <span class="section-label">01 / Présentation</span>
-                <h2 class="section-title">À propos de moi</h2>
-
-                <div class="grid md:grid-cols-2 gap-12 mt-10">
-
-                    <div>
-                        <h3 class="text-xl font-bold mb-5">
-                            L'ingénierie au service du concret.
-                        </h3>
-
-                        <p class="text-secondary mb-5">
-                            Je suis étudiant en génie électrique à
-                            l'École de technologie supérieure (ÉTS)
-                            à Montréal.
-                        </p>
-
-                        <p class="text-secondary mb-5">
-                            Mon intérêt porte particulièrement sur
-                            la conception électronique, les circuits,
-                            les systèmes embarqués et l'intégration
-                            entre matériel et logiciel.
-                        </p>
-
-                        <p class="text-secondary">
-                            Mon objectif est de transformer des idées
-                            techniques en solutions fonctionnelles,
-                            fiables et adaptées aux besoins réels.
-                        </p>
-                    </div>
-
-                    <div class="about-card">
-                        <h3 class="text-xl font-bold mb-6">
-                            Mes centres d'intérêt
-                        </h3>
-
-                        <ul class="space-y-4 text-secondary">
-                            <li>⚡ Génie électrique et électronique</li>
-                            <li>🔌 Conception et routage de PCB</li>
-                            <li>💻 Systèmes embarqués et programmation</li>
-                            <li>🏭 Automatisation et instrumentation</li>
-                            <li>📡 Réseaux industriels et IoT</li>
-                            <li>🔬 Simulation et validation technique</li>
-                        </ul>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- PROJETS -->
-        <section id="projets" class="section reveal">
-            <div class="max-w-6xl mx-auto px-6">
-
-                <span class="section-label">02 / Réalisations</span>
-                <h2 class="section-title">Projets techniques</h2>
-
-                <p class="text-secondary mt-3 mb-8">
-                    Une sélection de mes réalisations et travaux
-                    techniques en ingénierie.
-                </p>
-
-                <div class="flex flex-wrap gap-2 mb-9">
-                    <button class="filter-btn active"
-                        data-filter="all" aria-pressed="true">Tous</button>
-                    <button class="filter-btn"
-                        data-filter="altium" aria-pressed="false">Altium PCB</button>
-                    <button class="filter-btn"
-                        data-filter="simulation" aria-pressed="false">Simulation</button>
-                    <button class="filter-btn"
-                        data-filter="cao" aria-pressed="false">CAO / 3D</button>
-                    <button class="filter-btn"
-                        data-filter="labview" aria-pressed="false">LabVIEW</button>
-                    <button class="filter-btn"
-                        data-filter="embarque" aria-pressed="false">Embarqué / IoT</button>
-                </div>
-
-                <div class="grid md:grid-cols-2 gap-7">
-
-                    <!-- PROJET 1 -->
-                    <article class="project-card md:col-span-2"
-                        data-category="altium cao">
-
-                        <div class="grid md:grid-cols-3 gap-4 p-5 project-gallery">
-
-                            <div class="project-image">
-                                <img src="images/carte2D.png"
-                                    alt="Routage 2D du circuit imprimé"
-                                    class="zoomable-img"
-                                    loading="lazy">
-                                <span>Routage 2D</span>
-                            </div>
-
-                            <div class="project-image">
-                                <img src="images/carte3D.png"
-                                    alt="Modélisation 3D du PCB"
-                                    class="zoomable-img"
-                                    loading="lazy">
-                                <span>Rendu 3D</span>
-                            </div>
-
-                            <div class="project-image">
-                                <img src="images/couche.png"
-                                    alt="Empilement des couches du PCB"
-                                    class="zoomable-img"
-                                    loading="lazy">
-                                <span>Layer Stack</span>
-                            </div>
-
-                        </div>
-
-                        <div class="p-7">
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="project-tag">Altium Designer</span>
-                                <span class="project-tag">PCB multicouche</span>
-                                <span class="project-tag">Électronique</span>
-                            </div>
-
-                            <h3 class="project-title">
-                                Conception et routage d'une carte électronique
-                            </h3>
-
-                            <p class="text-secondary mt-4">
-                                Réalisation d'une conception électronique
-                                comprenant la saisie du schéma, le placement
-                                des composants, la définition de l'empilement
-                                des couches et le routage du circuit imprimé.
-                            </p>
-
-                            <ul class="project-points">
-                                <li>Schéma électrique et nomenclature</li>
-                                <li>Placement et routage des composants</li>
-                                <li>Vérification DRC</li>
-                                <li>Préparation des fichiers de fabrication</li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <!-- PROJET 2 -->
-                    <article class="project-card"
-                        data-category="simulation">
-
-                        <div class="project-image project-placeholder">
-                            <img src="images/simulink.png"
-                                alt="Simulation électronique"
-                                loading="lazy">
-                            <span>Simulation électronique</span>
-                        </div>
-
-                        <div class="p-6">
-                            <span class="project-tag">LTspice / MATLAB</span>
-
-                            <h3 class="project-title mt-4">
-                                Simulation et analyse de circuits
-                            </h3>
-
-                            <p class="text-secondary mt-3">
-                                Étude du comportement des circuits électriques
-                                et électroniques à travers la simulation,
-                                l'analyse des signaux et la validation
-                                des résultats théoriques.
-                            </p>
-
-                            <ul class="project-points">
-                                <li>Analyse des circuits</li>
-                                <li>Simulation temporelle</li>
-                                <li>Étude des réponses électriques</li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <!-- PROJET 3 -->
-                    <article class="project-card"
-                        data-category="cao">
-
-                        <div class="project-image">
-                            <img src="images/solidworks.png"
-                                alt="Modélisation mécanique 3D"
-                                loading="lazy">
-                            <span>Modélisation 3D</span>
-                        </div>
-
-                        <div class="p-6">
-                            <span class="project-tag">SolidWorks / AutoCAD</span>
-
-                            <h3 class="project-title mt-4">
-                                Modélisation et conception mécanique
-                            </h3>
-
-                            <p class="text-secondary mt-3">
-                                Modélisation tridimensionnelle de pièces
-                                et de systèmes techniques dans le cadre
-                                de projets d'ingénierie.
-                            </p>
-
-                            <ul class="project-points">
-                                <li>Modélisation 3D</li>
-                                <li>Assemblages mécaniques</li>
-                                <li>Plans techniques</li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <!-- PROJET 4 -->
-                    <article class="project-card"
-                        data-category="labview">
-
-                        <div class="project-image">
-                            <img src="images/labview.png"
-                                alt="Interface LabVIEW"
-                                loading="lazy">
-                            <span>Instrumentation et acquisition</span>
-                        </div>
-
-                        <div class="p-6">
-                            <span class="project-tag">LabVIEW</span>
-
-                            <h3 class="project-title mt-4">
-                                Acquisition et traitement de données
-                            </h3>
-
-                            <p class="text-secondary mt-3">
-                                Exploration des outils d'instrumentation
-                                virtuelle, de mesure et d'acquisition
-                                de données pour les applications électriques.
-                            </p>
-
-                            <ul class="project-points">
-                                <li>Acquisition de signaux</li>
-                                <li>Visualisation des mesures</li>
-                                <li>Traitement des données</li>
-                            </ul>
-                        </div>
-                    </article>
-
-                    <!-- PROJET 5 -->
-                    <article class="project-card"
-                        data-category="embarque">
-
-                        <div class="project-image project-placeholder">
-                            <div class="placeholder-content">
-                                <span>ESP32 · IoT · BLE</span>
-                                <small>Illustration à ajouter</small>
-                            </div>
-                        </div>
-
-                        <div class="p-6">
-                            <span class="project-tag">Systèmes embarqués</span>
-
-                            <h3 class="project-title mt-4">
-                                Développement de systèmes connectés
-                            </h3>
-
-                            <p class="text-secondary mt-3">
-                                Exploration de solutions embarquées
-                                utilisant des microcontrôleurs, des
-                                communications sans fil et des capteurs.
-                            </p>
-
-                            <ul class="project-points">
-                                <li>ESP32 et microcontrôleurs</li>
-                                <li>Communication Wi-Fi et Bluetooth</li>
-                                <li>Capteurs et acquisition</li>
-                            </ul>
-                        </div>
-                    </article>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- COMPÉTENCES -->
-        <section id="competences" class="section reveal">
-            <div class="max-w-6xl mx-auto px-6">
-
-                <span class="section-label">03 / Expertise</span>
-                <h2 class="section-title">Compétences techniques</h2>
-
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
-
-                    <div class="skill-card">
-                        <div class="skill-icon">⚡</div>
-                        <h3>Électronique</h3>
-                        <p>Circuits électriques, composants électroniques,
-                           schémas et conception PCB.</p>
-                    </div>
-
-                    <div class="skill-card">
-                        <div class="skill-icon">💻</div>
-                        <h3>Logiciels de conception</h3>
-                        <p>Altium Designer, LTspice, MATLAB,
-                           SolidWorks et AutoCAD.</p>
-                    </div>
-
-                    <div class="skill-card">
-                        <div class="skill-icon">📊</div>
-                        <h3>Instrumentation</h3>
-                        <p>LabVIEW, acquisition de données,
-                           mesures et analyse de signaux.</p>
-                    </div>
-
-                    <div class="skill-card">
-                        <div class="skill-icon">🔌</div>
-                        <h3>Systèmes embarqués</h3>
-                        <p>Microcontrôleurs, ESP32, capteurs,
-                           communications et IoT.</p>
-                    </div>
-
-                    <div class="skill-card">
-                        <div class="skill-icon">🏭</div>
-                        <h3>Automatisation</h3>
-                        <p>Automates programmables, contrôle
-                           de processus et réseaux industriels.</p>
-                    </div>
-
-                    <div class="skill-card">
-                        <div class="skill-icon">🌐</div>
-                        <h3>Réseaux informatiques</h3>
-                        <p>TCP/IP, routage, commutation
-                           et notions de cybersécurité.</p>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- FORMATION -->
-        <section id="formation" class="section reveal">
-            <div class="max-w-6xl mx-auto px-6">
-
-                <span class="section-label">04 / Parcours</span>
-                <h2 class="section-title">Formation et certifications</h2>
-
-                <div class="timeline mt-10">
-
-                    <div class="timeline-item">
-                        <span class="timeline-date">En cours</span>
-                        <h3>Baccalauréat en génie électrique</h3>
-                        <p class="text-secondary">
-                            École de technologie supérieure (ÉTS),
-                            Montréal.
-                        </p>
-                    </div>
-
-                    <div class="timeline-item">
-                        <span class="timeline-date">Formation antérieure</span>
-                        <h3>Licence en télécommunications et réseaux</h3>
-                        <p class="text-secondary">
-                            Formation en réseaux informatiques
-                            et technologies de communication.
-                        </p>
-                    </div>
-
-                    <div class="timeline-item">
-                        <span class="timeline-date">Certification</span>
-                        <h3>Cisco CCNA</h3>
-                        <p class="text-secondary">
-                            Fondamentaux des réseaux informatiques,
-                            routage et commutation.
-                        </p>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- IMPLICATION -->
-        <section id="implication" class="section reveal">
-            <div class="max-w-6xl mx-auto px-6">
-
-                <span class="section-label">05 / Engagement</span>
-                <h2 class="section-title">Implication et projets collectifs</h2>
-
-                <div class="about-card mt-8">
-                    <h3 class="text-xl font-bold mb-3">
-                        Club BAJA ÉTS
-                    </h3>
-                    <p class="text-secondary">
-                        Participation à un environnement de travail
-                        multidisciplinaire autour de la conception,
-                        du développement et de la réalisation
-                        de projets techniques automobiles.
-                    </p>
-                    <p class="text-secondary mt-3">
-                        Cette expérience permet de développer
-                        la collaboration, la résolution de problèmes
-                        et l'approche pratique de l'ingénierie.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- CONTACT -->
-        <section id="contact" class="section reveal">
-            <div class="max-w-6xl mx-auto px-6 text-center">
-
-                <span class="section-label">06 / Contact</span>
-                <h2 class="section-title">
-                    Construisons quelque chose ensemble.
-                </h2>
-
-                <p class="text-secondary max-w-xl mx-auto mt-5 mb-8">
-                    Pour une collaboration, une opportunité de stage,
-                    un projet technique ou simplement un échange
-                    autour de l'ingénierie, n'hésitez pas à me contacter.
-                </p>
-
-                <div class="flex flex-wrap justify-center gap-4">
-
-                    <a href="mailto:TON-EMAIL@EXEMPLE.COM"
-                       class="btn-primary">
-                        M'envoyer un courriel
-                    </a>
-
-                    <a href="https://www.linkedin.com/"
-                       target="_blank" rel="noopener"
-                       class="btn-secondary">
-                        LinkedIn
-                    </a>
-
-                    <a href="https://github.com/"
-                       target="_blank" rel="noopener"
-                       class="btn-secondary">
-                        GitHub
-                    </a>
-
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- FOOTER -->
-    <footer class="site-footer">
-        <div class="max-w-6xl mx-auto px-6 py-8 text-center">
-            <p>
-                © <span id="current-year"></span>
-                Steve Bouesseu. Tous droits réservés.
-            </p>
-            <p class="text-sm mt-2">
-                Génie électrique · ÉTS Montréal
-            </p>
-        </div>
-    </footer>
-
-    <!-- MODALE IMAGES -->
-    <div id="image-modal" class="hidden"
-         role="dialog" aria-modal="true"
-         aria-label="Aperçu de l'image">
-
-        <button id="modal-close" class="modal-close"
-                aria-label="Fermer l'image">×</button>
-
-        <div class="modal-content">
-            <img id="modal-img" src="" alt="">
-            <p id="modal-caption"></p>
-        </div>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="#accueil" aria-label="Accueil — Steve Bouesseu">
+        <span class="brand-mark">SB</span>
+        <span>STEVE<span class="brand-accent">.</span></span>
+      </a>
+
+      <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="primary-nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
+        <a href="#apropos">À propos</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#projets">Projets</a>
+        <a href="#competences">Compétences</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activer le mode clair" title="Changer le thème">
+          <span class="theme-icon" aria-hidden="true">☼</span>
+          <span class="theme-label">Mode clair</span>
+        </button>
+        <a class="button button-small button-primary nav-cv" href="cv.pdf" target="_blank" rel="noopener">Mon CV <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
+  </header>
 
-    <!-- RETOUR EN HAUT -->
-    <button id="back-to-top"
-            class="is-hidden"
-            aria-label="Retour en haut">
-        ↑
-    </button>
+  <main id="main">
+    <section class="hero section-wrap" id="accueil">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="status-dot"></span> ÉTUDIANT EN GÉNIE ÉLECTRIQUE · ÉTS MONTRÉAL</p>
+          <p class="hero-kicker">Bonjour, je suis</p>
+          <h1>Steve <span class="gradient-text">Bouesseu.</span></h1>
+          <h2 class="hero-subtitle">Étudiant en génie électrique<br><span class="typing-line" id="typing-text">Conception électronique & systèmes</span><span class="typing-cursor" aria-hidden="true"></span></h2>
+          <p class="hero-description">Passionné par l'ingénierie, l'électronique et les technologies, je m'intéresse à la conception de systèmes, aux circuits imprimés, à l'instrumentation et à l'automatisation.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projets">Découvrir mes projets <span aria-hidden="true">↘</span></a>
+            <a class="button button-outline" href="#contact">Me contacter</a>
+            <a class="text-link" href="cv.pdf" target="_blank" rel="noopener">Consulter mon CV ↗</a>
+          </div>
+          <div class="hero-meta">
+            <div><strong>ÉTS</strong><span>Montréal, Québec</span></div>
+            <div><strong>Électrique</strong><span>Génie & conception</span></div>
+            <div><strong>CCNA</strong><span>Réseaux informatiques</span></div>
+          </div>
+        </div>
+        <div class="hero-visual reveal" aria-label="Illustration abstraite de circuits électroniques">
+          <div class="visual-orbit orbit-one"></div>
+          <div class="visual-orbit orbit-two"></div>
+          <div class="visual-core"><span>SB</span><small>ENGINEERING<br>PORTFOLIO</small></div>
+          <span class="floating-chip chip-one">PCB DESIGN</span>
+          <span class="floating-chip chip-two">ELECTRONICS</span>
+          <span class="floating-chip chip-three">SYSTEMS</span>
+          <div class="circuit-lines"></div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#apropos"><span></span> Défiler pour découvrir</a>
+    </section>
 
+    <section class="section section-wrap" id="apropos">
+      <div class="section-heading reveal">
+        <p class="eyebrow">01 / PROFIL</p>
+        <h2>À propos <span class="gradient-text">de moi</span></h2>
+        <p>Un parcours à la croisée de l'électronique, du matériel et des technologies numériques.</p>
+      </div>
+      <div class="about-layout">
+        <article class="about-main panel reveal">
+          <span class="panel-index">01 — PROFIL TRANSVERSAL</span>
+          <h3>Comprendre, concevoir et faire fonctionner les systèmes.</h3>
+          <p>Je suis étudiant en génie électrique à l'École de technologie supérieure (ÉTS), à Montréal. Mon parcours et mes expériences m'amènent à explorer plusieurs dimensions des technologies : conception électronique, circuits imprimés, simulation, instrumentation, systèmes embarqués et réseaux.</p>
+          <p>J'apprécie particulièrement les projets qui relient la théorie à des applications concrètes. Mon objectif est de continuer à développer une expertise technique polyvalente et de contribuer à des solutions fiables, utiles et bien conçues.</p>
+          <div class="stat-row">
+            <div><strong>ÉTS</strong><span>Formation actuelle</span></div>
+            <div><strong>CCNA</strong><span>Certification réseau</span></div>
+            <div><strong>BAJA</strong><span>Implication étudiante</span></div>
+          </div>
+        </article>
+        <div class="about-side">
+          <article class="mini-card reveal"><span class="mini-icon">⌁</span><div><h3>Électronique & PCB</h3><p>Conception, schémas, routage et validation de cartes.</p></div></article>
+          <article class="mini-card reveal"><span class="mini-icon">◈</span><div><h3>Systèmes & instrumentation</h3><p>Mesure, acquisition, analyse et intégration.</p></div></article>
+          <article class="mini-card reveal"><span class="mini-icon">⌘</span><div><h3>Réseaux & technologies</h3><p>Réseaux informatiques, connectivité et environnements numériques.</p></div></article>
+          <article class="mini-card reveal"><span class="mini-icon">⚙</span><div><h3>Innovation appliquée</h3><p>Curiosité technique et résolution de problèmes concrets.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="expertise">
+      <div class="section-wrap">
+        <div class="section-heading reveal">
+          <p class="eyebrow">02 / DOMAINES</p>
+          <h2>Domaines <span class="gradient-text">d'expertise</span></h2>
+          <p>Des domaines complémentaires au cœur du génie électrique et des systèmes technologiques.</p>
+        </div>
+        <div class="expertise-grid">
+          <article class="expertise-card reveal"><span class="card-number">01</span><div class="expertise-icon">ϟ</div><h3>Électronique & génie électrique</h3><p>Analyse de circuits, composants, mesures électriques, conception et compréhension des systèmes.</p><div class="tag-list"><span>Circuits</span><span>Mesures</span><span>PCB</span></div></article>
+          <article class="expertise-card reveal"><span class="card-number">02</span><div class="expertise-icon">▦</div><h3>Conception de PCB</h3><p>Saisie de schémas, placement, routage, couches et préparation de cartes électroniques.</p><div class="tag-list"><span>Altium</span><span>Routage</span><span>DRC</span></div></article>
+          <article class="expertise-card reveal"><span class="card-number">03</span><div class="expertise-icon">⌘</div><h3>Systèmes embarqués & IoT</h3><p>Intégration de microcontrôleurs, capteurs, actionneurs et communications.</p><div class="tag-list"><span>ESP32</span><span>Capteurs</span><span>BLE / Wi-Fi</span></div></article>
+          <article class="expertise-card reveal"><span class="card-number">04</span><div class="expertise-icon">⌁</div><h3>Simulation & instrumentation</h3><p>Étude du comportement des systèmes, acquisition de données et interprétation de mesures.</p><div class="tag-list"><span>MATLAB</span><span>LTspice</span><span>LabVIEW</span></div></article>
+          <article class="expertise-card reveal"><span class="card-number">05</span><div class="expertise-icon">⚙</div><h3>Automatisation</h3><p>Intérêt pour la commande, les automates, les procédés et les réseaux industriels.</p><div class="tag-list"><span>Automates</span><span>Contrôle</span><span>OT</span></div></article>
+          <article class="expertise-card reveal"><span class="card-number">06</span><div class="expertise-icon">◎</div><h3>Réseaux & informatique</h3><p>Fondamentaux des réseaux, routage, commutation et technologies de communication.</p><div class="tag-list"><span>CCNA</span><span>TCP/IP</span><span>Réseaux</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-wrap" id="projets">
+      <div class="section-heading reveal">
+        <p class="eyebrow">03 / PORTFOLIO TECHNIQUE</p>
+        <h2>Projets & <span class="gradient-text">réalisations</span></h2>
+        <p>Quelques travaux et explorations techniques. Sélectionne une catégorie pour filtrer les projets.</p>
+      </div>
+      <div class="filter-bar reveal" role="group" aria-label="Filtrer les projets">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">Tous</button>
+        <button class="filter-btn" data-filter="pcb" aria-pressed="false">PCB / Altium</button>
+        <button class="filter-btn" data-filter="cad" aria-pressed="false">CAO / SolidWorks</button>
+        <button class="filter-btn" data-filter="simulation" aria-pressed="false">Simulation</button>
+        <button class="filter-btn" data-filter="instrumentation" aria-pressed="false">Instrumentation</button>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card project-featured reveal" data-category="pcb">
+          <div class="project-media-grid">
+            <figure><img src="images/Altium/carte2D.png" alt="Routage 2D de la carte électronique" loading="lazy"><figcaption>Routage 2D</figcaption></figure>
+            <figure><img src="images/Altium/carte3D.png" alt="Aperçu 3D de la carte électronique" loading="lazy"><figcaption>Visualisation 3D</figcaption></figure>
+            <figure><img src="images/Altium/couche.png" alt="Empilement des couches du circuit imprimé" loading="lazy"><figcaption>Empilement des couches</figcaption></figure>
+          </div>
+          <div class="project-content"><div class="project-topline"><span class="project-type">CONCEPTION ÉLECTRONIQUE</span><span class="project-status">Projet présenté</span></div><h3>Conception et routage d'une carte électronique</h3><p>Présentation du travail de conception d'un circuit imprimé : schéma, placement des composants, organisation des couches et routage de la carte.</p><ul class="project-points"><li>Conception et organisation du PCB</li><li>Visualisation 2D et 3D</li><li>Travail sur l'empilement des couches</li></ul><div class="tag-list"><span>Altium Designer</span><span>PCB</span><span>Électronique</span></div></div>
+        </article>
+
+        <article class="project-card reveal" data-category="cad">
+          <div class="project-media single-media"><img src="images/SolidWorks/BoitierPCB.png" alt="Boîtier de PCB modélisé sous SolidWorks" loading="lazy"></div>
+          <div class="project-content"><div class="project-topline"><span class="project-type">CAO / MODÉLISATION</span></div><h3>Conception d'un boîtier pour PCB</h3><p>Modélisation d'un boîtier destiné à accueillir une carte électronique, avec une attention portée à l'intégration mécanique.</p><div class="tag-list"><span>SolidWorks</span><span>Modélisation 3D</span></div></div>
+        </article>
+
+        <article class="project-card reveal" data-category="cad">
+          <div class="project-media single-media"><img src="images/SolidWorks/Calculatrice.png" alt="Modèle de calculatrice sous SolidWorks" loading="lazy"></div>
+          <div class="project-content"><div class="project-topline"><span class="project-type">CAO / MODÉLISATION</span></div><h3>Modélisation d'une calculatrice</h3><p>Travail de conception et de représentation 3D d'un objet technique.</p><div class="tag-list"><span>SolidWorks</span><span>CAO</span></div></div>
+        </article>
+
+        <article class="project-card reveal" data-category="cad">
+          <div class="project-media single-media"><img src="images/SolidWorks/ClesUsbCotePlan.png" alt="Vue de conception d'une clé USB sous SolidWorks" loading="lazy"></div>
+          <div class="project-content"><div class="project-topline"><span class="project-type">CAO / DESSIN TECHNIQUE</span></div><h3>Clé USB — vue et plan</h3><p>Représentation technique et modélisation d'un objet compact.</p><div class="tag-list"><span>SolidWorks</span><span>Dessin technique</span></div></div>
+        </article>
+
+        <article class="project-card reveal" data-category="cad">
+          <div class="project-media single-media"><img src="images/SolidWorks/DispateurRegulateur.png" alt="Conception d'un dissipateur et régulateur sous SolidWorks" loading="lazy"></div>
+          <div class="project-content"><div class="project-topline"><span class="project-type">CAO / ÉLECTRONIQUE</span></div><h3>Dissipateur et régulateur</h3><p>Illustration d'un travail de modélisation autour de composants et de leur intégration.</p><div class="tag-list"><span>SolidWorks</span><span>Composants</span></div></div>
+        </article>
+
+        <article class="project-card reveal" data-category="cad">
+          <div class="video-frame"><video controls preload="metadata" playsinline><source src="images/SolidWorks/Enregistrement%20Assemblage.mp4" type="video/mp4">Votre navigateur ne prend pas en charge la vidéo.</video></div>
+          <div class="project-content"><div class="project-topline"><span class="project-type">DÉMONSTRATION VIDÉO</span></div><h3>Assemblage sous SolidWorks</h3><p>Vidéo de démonstration de l'assemblage et de la manipulation du modèle 3D.</p><div class="tag-list"><span>SolidWorks</span><span>Assemblage</span><span>MP4</span></div></div>
+        </article>
+
+        <article class="project-card reveal" data-category="simulation">
+          <div class="project-media single-media placeholder-media"><div class="media-placeholder"><span>∿</span><b>Simulation de circuits</b><small>Ajoute ici ta capture de simulation</small></div></div>
+          <div class="project-content"><div class="project-topline"><span class="project-type">SIMULATION</span></div><h3>Simulation et analyse de circuits</h3><p>Étude du comportement de circuits électriques et électroniques, comparaison des résultats et analyse des signaux.</p><div class="tag-list"><span>MATLAB</span><span>LTspice</span><span>Analyse</span></div></div>
+        </article>
+
+        <article class="project-card reveal" data-category="instrumentation">
+          <div class="project-media single-media placeholder-media"><div class="media-placeholder"><span>⌁</span><b>Instrumentation & acquisition</b><small>Ajoute ici ta capture LabVIEW</small></div></div>
+          <div class="project-content"><div class="project-topline"><span class="project-type">INSTRUMENTATION</span></div><h3>Acquisition et traitement de données</h3><p>Exploration de la mesure, de l'acquisition de signaux et de la visualisation de données.</p><div class="tag-list"><span>LabVIEW</span><span>Mesures</span><span>Acquisition</span></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="competences">
+      <div class="section-wrap">
+        <div class="section-heading reveal"><p class="eyebrow">04 / SAVOIR-FAIRE</p><h2>Compétences <span class="gradient-text">techniques</span></h2><p>Outils et domaines que je développe au fil de ma formation et de mes projets.</p></div>
+        <div class="skills-layout">
+          <article class="skill-panel reveal"><div class="skill-heading"><span>ϟ</span><h3>Électronique & génie électrique</h3></div><p>Analyse de circuits, composants, schémas, mesures et conception de cartes.</p><div class="skill-tags"><span>Altium Designer</span><span>Circuits électriques</span><span>PCB</span><span>Oscilloscope</span><span>Multimètre</span></div></article>
+          <article class="skill-panel reveal"><div class="skill-heading"><span>▦</span><h3>Conception & simulation</h3></div><p>Modélisation, simulation et représentation de systèmes techniques.</p><div class="skill-tags"><span>SolidWorks</span><span>AutoCAD</span><span>MATLAB</span><span>LTspice</span></div></article>
+          <article class="skill-panel reveal"><div class="skill-heading"><span>⌘</span><h3>Programmation & systèmes</h3></div><p>Programmation, logique, microcontrôleurs et environnements informatiques.</p><div class="skill-tags"><span>C / C++</span><span>Python — notions</span><span>ESP32</span><span>Arduino</span></div></article>
+          <article class="skill-panel reveal"><div class="skill-heading"><span>⌁</span><h3>Instrumentation & réseaux</h3></div><p>Acquisition, mesure, communication et infrastructures réseau.</p><div class="skill-tags"><span>LabVIEW</span><span>CCNA</span><span>TCP/IP</span><span>Réseaux industriels — intérêt</span></div></article>
+        </div>
+        <div class="strength-strip reveal"><div><b>Approche pratique</b><span>Relier théorie et réalisation</span></div><div><b>Esprit d'analyse</b><span>Comprendre avant de concevoir</span></div><div><b>Apprentissage continu</b><span>Développer de nouvelles compétences</span></div></div>
+      </div>
+    </section>
+
+    <section class="section section-wrap" id="parcours">
+      <div class="section-heading reveal"><p class="eyebrow">05 / ÉVOLUTION</p><h2>Parcours <span class="gradient-text">académique</span></h2><p>Formation et expériences qui contribuent à construire mon profil technique.</p></div>
+      <div class="timeline">
+        <article class="timeline-item reveal"><div class="timeline-marker"></div><div class="timeline-date">EN COURS</div><h3>Baccalauréat en génie électrique</h3><p class="timeline-place">École de technologie supérieure (ÉTS) — Montréal, Québec</p><p>Formation en génie électrique, avec un intérêt pour l'électronique, les systèmes, l'instrumentation et l'automatisation.</p></article>
+        <article class="timeline-item reveal"><div class="timeline-marker"></div><div class="timeline-date">FORMATION ANTÉRIEURE</div><h3>Licence en télécommunications et réseaux</h3><p class="timeline-place">Formation antérieure</p><p>Études en technologies de communication et réseaux informatiques.</p></article>
+        <article class="timeline-item reveal"><div class="timeline-marker"></div><div class="timeline-date">CERTIFICATION</div><h3>Cisco CCNA</h3><p class="timeline-place">Réseaux informatiques</p><p>Connaissances en fondamentaux réseau, routage et commutation.</p></article>
+      </div>
+      <div class="baja-panel reveal"><div class="baja-symbol">BAJA</div><div><p class="eyebrow">IMPLICATION ÉTUDIANTE</p><h3>Club BAJA ÉTS</h3><p>Participation à un environnement multidisciplinaire de conception et de réalisation technique. Une occasion de développer la collaboration, la résolution de problèmes et l'approche pratique de l'ingénierie.</p></div></div>
+    </section>
+
+    <section class="section section-alt" id="interets">
+      <div class="section-wrap">
+        <div class="section-heading reveal"><p class="eyebrow">06 / CURIOSITÉ</p><h2>Centres <span class="gradient-text">d'intérêt</span></h2><p>Des sujets qui nourrissent ma curiosité et ma vision des technologies.</p></div>
+        <div class="interest-grid">
+          <article class="interest-card reveal"><span>🚀</span><h3>Aérospatial</h3><p>Technologies spatiales, satellites et systèmes embarqués.</p></article>
+          <article class="interest-card reveal"><span>🚗</span><h3>Automobile & mobilité</h3><p>Électronique embarquée, électrification et systèmes de contrôle.</p></article>
+          <article class="interest-card reveal"><span>🤖</span><h3>Automatisation & robotique</h3><p>Systèmes intelligents, capteurs et automatisation.</p></article>
+          <article class="interest-card reveal"><span>🌐</span><h3>Réseaux & IoT</h3><p>Objets connectés, communications et cybersécurité OT.</p></article>
+          <article class="interest-card reveal"><span>💡</span><h3>Innovation</h3><p>Prototypage, nouvelles idées et résolution de problèmes.</p></article>
+          <article class="interest-card reveal"><span>🔬</span><h3>Recherche & apprentissage</h3><p>Découverte de technologies et approfondissement technique.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section-wrap" id="contact">
+      <div class="contact-copy reveal"><p class="eyebrow">07 / ÉCHANGEONS</p><h2>Un projet, une idée<br>ou une <span class="gradient-text">opportunité ?</span></h2><p>Je suis ouvert aux échanges autour du génie électrique, des projets techniques, des collaborations et des opportunités professionnelles.</p><a class="button button-primary" href="mailto:TON-EMAIL@EXEMPLE.COM">M'envoyer un courriel ↗</a></div>
+      <div class="contact-card panel reveal"><p class="eyebrow">CONTACT & RÉSEAUX</p><a class="contact-link" href="mailto:TON-EMAIL@EXEMPLE.COM"><span>Courriel</span><b>TON-EMAIL@EXEMPLE.COM ↗</b></a><a class="contact-link" href="https://github.com/steve-bouesseu" target="_blank" rel="noopener"><span>GitHub</span><b>steve-bouesseu ↗</b></a><a class="contact-link" href="https://www.linkedin.com/" target="_blank" rel="noopener"><span>LinkedIn</span><b>Voir mon profil ↗</b></a><p class="contact-note">Pense à remplacer l'adresse courriel et le lien LinkedIn par tes coordonnées exactes.</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner"><a class="brand" href="#accueil"><span class="brand-mark">SB</span><span>STEVE<span class="brand-accent">.</span></span></a><p>Portfolio de génie électrique · ÉTS Montréal</p><span>© <span id="current-year"></span> Steve Bouesseu</span></div></footer>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Retour en haut">↑</button>
 </body>
 </html>
