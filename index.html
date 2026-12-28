@@ -18,15 +18,8 @@
 
   <header class="site-header">
     <div class="nav-shell">
-      <a class="brand" href="#accueil" aria-label="Accueil — Steve Bouesseu">
-        <span class="brand-mark">SB</span>
-        <span>STEVE<span class="brand-accent">.</span></span>
-      </a>
-
-      <button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="primary-nav">
-        <span></span><span></span><span></span>
-      </button>
-
+      <a class="brand" href="#accueil" aria-label="Accueil — Steve Bouesseu"><span class="brand-mark">SB</span><span>STEVE<span class="brand-accent">.</span></span></a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="primary-nav"><span></span><span></span><span></span></button>
       <nav class="primary-nav" id="primary-nav" aria-label="Navigation principale">
         <a href="#apropos">À propos</a>
         <a href="#expertise">Expertise</a>
@@ -34,13 +27,10 @@
         <a href="#competences">Compétences</a>
         <a href="#parcours">Parcours</a>
         <a href="#contact">Contact</a>
+        <a class="nav-mobile-cv" href="cv.pdf" target="_blank" rel="noopener">Mon CV</a>
       </nav>
-
       <div class="nav-actions">
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activer le mode clair" title="Changer le thème">
-          <span class="theme-icon" aria-hidden="true">☼</span>
-          <span class="theme-label">Mode clair</span>
-        </button>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Activer le mode clair" title="Changer le thème"><span class="theme-icon" aria-hidden="true">☼</span><span class="theme-label">Mode clair</span></button>
         <a class="button button-small button-primary nav-cv" href="cv.pdf" target="_blank" rel="noopener">Mon CV <span aria-hidden="true">↗</span></a>
       </div>
     </div>
@@ -53,7 +43,7 @@
           <p class="eyebrow"><span class="status-dot"></span> ÉTUDIANT EN GÉNIE ÉLECTRIQUE · ÉTS MONTRÉAL</p>
           <p class="hero-kicker">Bonjour, je suis</p>
           <h1>Steve <span class="gradient-text">Bouesseu.</span></h1>
-          <h2 class="hero-subtitle">Étudiant en génie électrique<br><span class="typing-line" id="typing-text">Conception électronique & systèmes</span><span class="typing-cursor" aria-hidden="true"></span></h2>
+          <h2 class="hero-subtitle">Étudiant en génie électrique<br><span class="typing-line" id="typing-text" data-phrases="Conception de PCB sous Altium Designer|Simulation sous LTspice et MATLAB|Modélisation 3D sous SolidWorks|Instrumentation avec LabVIEW|Systèmes embarqués et IoT|Automatisation et réseaux industriels">Conception électronique &amp; systèmes</span><span class="typing-cursor" aria-hidden="true"></span></h2>
           <p class="hero-description">Passionné par l'ingénierie, l'électronique et les technologies, je m'intéresse à la conception de systèmes, aux circuits imprimés, à l'instrumentation et à l'automatisation.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#projets">Découvrir mes projets <span aria-hidden="true">↘</span></a>
@@ -62,11 +52,11 @@
           </div>
           <div class="hero-meta">
             <div><strong>ÉTS</strong><span>Montréal, Québec</span></div>
-            <div><strong>Électrique</strong><span>Génie & conception</span></div>
+            <div><strong>Électrique</strong><span>Génie &amp; conception</span></div>
             <div><strong>CCNA</strong><span>Réseaux informatiques</span></div>
           </div>
         </div>
-        <div class="hero-visual reveal" aria-label="Illustration abstraite de circuits électroniques">
+        <div class="hero-visual reveal" aria-hidden="true">
           <div class="visual-orbit orbit-one"></div>
           <div class="visual-orbit orbit-two"></div>
           <div class="visual-core"><span>SB</span><small>ENGINEERING<br>PORTFOLIO</small></div>
@@ -98,9 +88,9 @@
           </div>
         </article>
         <div class="about-side">
-          <article class="mini-card reveal"><span class="mini-icon">⌁</span><div><h3>Électronique & PCB</h3><p>Conception, schémas, routage et validation de cartes.</p></div></article>
-          <article class="mini-card reveal"><span class="mini-icon">◈</span><div><h3>Systèmes & instrumentation</h3><p>Mesure, acquisition, analyse et intégration.</p></div></article>
-          <article class="mini-card reveal"><span class="mini-icon">⌘</span><div><h3>Réseaux & technologies</h3><p>Réseaux informatiques, connectivité et environnements numériques.</p></div></article>
+          <article class="mini-card reveal"><span class="mini-icon">⌁</span><div><h3>Électronique &amp; PCB</h3><p>Conception, schémas, routage et validation de cartes.</p></div></article>
+          <article class="mini-card reveal"><span class="mini-icon">◈</span><div><h3>Systèmes &amp; instrumentation</h3><p>Mesure, acquisition, analyse et intégration.</p></div></article>
+          <article class="mini-card reveal"><span class="mini-icon">⌘</span><div><h3>Réseaux &amp; technologies</h3><p>Réseaux informatiques, connectivité et environnements numériques.</p></div></article>
           <article class="mini-card reveal"><span class="mini-icon">⚙</span><div><h3>Innovation appliquée</h3><p>Curiosité technique et résolution de problèmes concrets.</p></div></article>
         </div>
       </div>
@@ -114,12 +104,12 @@
           <p>Des domaines complémentaires au cœur du génie électrique et des systèmes technologiques.</p>
         </div>
         <div class="expertise-grid">
-          <article class="expertise-card reveal"><span class="card-number">01</span><div class="expertise-icon">ϟ</div><h3>Électronique & génie électrique</h3><p>Analyse de circuits, composants, mesures électriques, conception et compréhension des systèmes.</p><div class="tag-list"><span>Circuits</span><span>Mesures</span><span>PCB</span></div></article>
+          <article class="expertise-card reveal"><span class="card-number">01</span><div class="expertise-icon">ϟ</div><h3>Électronique &amp; génie électrique</h3><p>Analyse de circuits, composants, mesures électriques, conception et compréhension des systèmes.</p><div class="tag-list"><span>Circuits</span><span>Mesures</span><span>PCB</span></div></article>
           <article class="expertise-card reveal"><span class="card-number">02</span><div class="expertise-icon">▦</div><h3>Conception de PCB</h3><p>Saisie de schémas, placement, routage, couches et préparation de cartes électroniques.</p><div class="tag-list"><span>Altium</span><span>Routage</span><span>DRC</span></div></article>
-          <article class="expertise-card reveal"><span class="card-number">03</span><div class="expertise-icon">⌘</div><h3>Systèmes embarqués & IoT</h3><p>Intégration de microcontrôleurs, capteurs, actionneurs et communications.</p><div class="tag-list"><span>ESP32</span><span>Capteurs</span><span>BLE / Wi-Fi</span></div></article>
-          <article class="expertise-card reveal"><span class="card-number">04</span><div class="expertise-icon">⌁</div><h3>Simulation & instrumentation</h3><p>Étude du comportement des systèmes, acquisition de données et interprétation de mesures.</p><div class="tag-list"><span>MATLAB</span><span>LTspice</span><span>LabVIEW</span></div></article>
+          <article class="expertise-card reveal"><span class="card-number">03</span><div class="expertise-icon">⌘</div><h3>Systèmes embarqués &amp; IoT</h3><p>Intégration de microcontrôleurs, capteurs, actionneurs et communications.</p><div class="tag-list"><span>ESP32</span><span>Capteurs</span><span>BLE / Wi-Fi</span></div></article>
+          <article class="expertise-card reveal"><span class="card-number">04</span><div class="expertise-icon">⌁</div><h3>Simulation &amp; instrumentation</h3><p>Étude du comportement des systèmes, acquisition de données et interprétation de mesures.</p><div class="tag-list"><span>MATLAB</span><span>LTspice</span><span>LabVIEW</span></div></article>
           <article class="expertise-card reveal"><span class="card-number">05</span><div class="expertise-icon">⚙</div><h3>Automatisation</h3><p>Intérêt pour la commande, les automates, les procédés et les réseaux industriels.</p><div class="tag-list"><span>Automates</span><span>Contrôle</span><span>OT</span></div></article>
-          <article class="expertise-card reveal"><span class="card-number">06</span><div class="expertise-icon">◎</div><h3>Réseaux & informatique</h3><p>Fondamentaux des réseaux, routage, commutation et technologies de communication.</p><div class="tag-list"><span>CCNA</span><span>TCP/IP</span><span>Réseaux</span></div></article>
+          <article class="expertise-card reveal"><span class="card-number">06</span><div class="expertise-icon">◎</div><h3>Réseaux &amp; informatique</h3><p>Fondamentaux des réseaux, routage, commutation et technologies de communication.</p><div class="tag-list"><span>CCNA</span><span>TCP/IP</span><span>Réseaux</span></div></article>
         </div>
       </div>
     </section>
@@ -127,17 +117,18 @@
     <section class="section section-wrap" id="projets">
       <div class="section-heading reveal">
         <p class="eyebrow">03 / PORTFOLIO TECHNIQUE</p>
-        <h2>Projets & <span class="gradient-text">réalisations</span></h2>
-        <p>Quelques travaux et explorations techniques. Sélectionne une catégorie pour filtrer les projets.</p>
+        <h2>Projets &amp; <span class="gradient-text">réalisations</span></h2>
+        <p>Quelques travaux et explorations techniques. Sélectionnez une catégorie pour filtrer les projets.</p>
       </div>
       <div class="filter-bar reveal" role="group" aria-label="Filtrer les projets">
-        <button class="filter-btn active" data-filter="all" aria-pressed="true">Tous</button>
-        <button class="filter-btn" data-filter="pcb" aria-pressed="false">PCB / Altium</button>
-        <button class="filter-btn" data-filter="cad" aria-pressed="false">CAO / SolidWorks</button>
-        <button class="filter-btn" data-filter="simulation" aria-pressed="false">Simulation</button>
-        <button class="filter-btn" data-filter="instrumentation" aria-pressed="false">Instrumentation</button>
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Tous</button>
+        <button type="button" class="filter-btn" data-filter="pcb" aria-pressed="false">PCB / Altium</button>
+        <button type="button" class="filter-btn" data-filter="cad" aria-pressed="false">CAO / SolidWorks</button>
+        <button type="button" class="filter-btn" data-filter="simulation" aria-pressed="false">Simulation</button>
+        <button type="button" class="filter-btn" data-filter="instrumentation" aria-pressed="false">Instrumentation</button>
       </div>
 
+      <!-- Nouveau projet : copier un bloc <article> et ajuster data-category, image et texte. -->
       <div class="project-grid">
         <article class="project-card project-featured reveal" data-category="pcb">
           <div class="project-media-grid">
@@ -174,12 +165,12 @@
         </article>
 
         <article class="project-card reveal" data-category="simulation">
-          <div class="project-media single-media placeholder-media"><div class="media-placeholder"><span>∿</span><b>Simulation de circuits</b><small>Ajoute ici ta capture de simulation</small></div></div>
+          <div class="project-media single-media placeholder-media"><div class="media-placeholder"><span>∿</span><b>Simulation de circuits</b><small>Capture à venir</small></div></div>
           <div class="project-content"><div class="project-topline"><span class="project-type">SIMULATION</span></div><h3>Simulation et analyse de circuits</h3><p>Étude du comportement de circuits électriques et électroniques, comparaison des résultats et analyse des signaux.</p><div class="tag-list"><span>MATLAB</span><span>LTspice</span><span>Analyse</span></div></div>
         </article>
 
         <article class="project-card reveal" data-category="instrumentation">
-          <div class="project-media single-media placeholder-media"><div class="media-placeholder"><span>⌁</span><b>Instrumentation & acquisition</b><small>Ajoute ici ta capture LabVIEW</small></div></div>
+          <div class="project-media single-media placeholder-media"><div class="media-placeholder"><span>⌁</span><b>Instrumentation &amp; acquisition</b><small>Capture à venir</small></div></div>
           <div class="project-content"><div class="project-topline"><span class="project-type">INSTRUMENTATION</span></div><h3>Acquisition et traitement de données</h3><p>Exploration de la mesure, de l'acquisition de signaux et de la visualisation de données.</p><div class="tag-list"><span>LabVIEW</span><span>Mesures</span><span>Acquisition</span></div></div>
         </article>
       </div>
@@ -189,10 +180,10 @@
       <div class="section-wrap">
         <div class="section-heading reveal"><p class="eyebrow">04 / SAVOIR-FAIRE</p><h2>Compétences <span class="gradient-text">techniques</span></h2><p>Outils et domaines que je développe au fil de ma formation et de mes projets.</p></div>
         <div class="skills-layout">
-          <article class="skill-panel reveal"><div class="skill-heading"><span>ϟ</span><h3>Électronique & génie électrique</h3></div><p>Analyse de circuits, composants, schémas, mesures et conception de cartes.</p><div class="skill-tags"><span>Altium Designer</span><span>Circuits électriques</span><span>PCB</span><span>Oscilloscope</span><span>Multimètre</span></div></article>
-          <article class="skill-panel reveal"><div class="skill-heading"><span>▦</span><h3>Conception & simulation</h3></div><p>Modélisation, simulation et représentation de systèmes techniques.</p><div class="skill-tags"><span>SolidWorks</span><span>AutoCAD</span><span>MATLAB</span><span>LTspice</span></div></article>
-          <article class="skill-panel reveal"><div class="skill-heading"><span>⌘</span><h3>Programmation & systèmes</h3></div><p>Programmation, logique, microcontrôleurs et environnements informatiques.</p><div class="skill-tags"><span>C / C++</span><span>Python — notions</span><span>ESP32</span><span>Arduino</span></div></article>
-          <article class="skill-panel reveal"><div class="skill-heading"><span>⌁</span><h3>Instrumentation & réseaux</h3></div><p>Acquisition, mesure, communication et infrastructures réseau.</p><div class="skill-tags"><span>LabVIEW</span><span>CCNA</span><span>TCP/IP</span><span>Réseaux industriels — intérêt</span></div></article>
+          <article class="skill-panel reveal"><div class="skill-heading"><span>ϟ</span><h3>Électronique &amp; génie électrique</h3></div><p>Analyse de circuits, composants, schémas, mesures et conception de cartes.</p><div class="skill-tags"><span>Altium Designer</span><span>Circuits électriques</span><span>PCB</span><span>Oscilloscope</span><span>Multimètre</span></div></article>
+          <article class="skill-panel reveal"><div class="skill-heading"><span>▦</span><h3>Conception &amp; simulation</h3></div><p>Modélisation, simulation et représentation de systèmes techniques.</p><div class="skill-tags"><span>SolidWorks</span><span>AutoCAD</span><span>MATLAB</span><span>LTspice</span></div></article>
+          <article class="skill-panel reveal"><div class="skill-heading"><span>⌘</span><h3>Programmation &amp; systèmes</h3></div><p>Programmation, logique, microcontrôleurs et environnements informatiques.</p><div class="skill-tags"><span>C / C++</span><span>Python — notions</span><span>ESP32</span><span>Arduino</span></div></article>
+          <article class="skill-panel reveal"><div class="skill-heading"><span>⌁</span><h3>Instrumentation &amp; réseaux</h3></div><p>Acquisition, mesure, communication et infrastructures réseau.</p><div class="skill-tags"><span>LabVIEW</span><span>CCNA</span><span>TCP/IP</span><span>Réseaux industriels — intérêt</span></div></article>
         </div>
         <div class="strength-strip reveal"><div><b>Approche pratique</b><span>Relier théorie et réalisation</span></div><div><b>Esprit d'analyse</b><span>Comprendre avant de concevoir</span></div><div><b>Apprentissage continu</b><span>Développer de nouvelles compétences</span></div></div>
       </div>
@@ -213,18 +204,23 @@
         <div class="section-heading reveal"><p class="eyebrow">06 / CURIOSITÉ</p><h2>Centres <span class="gradient-text">d'intérêt</span></h2><p>Des sujets qui nourrissent ma curiosité et ma vision des technologies.</p></div>
         <div class="interest-grid">
           <article class="interest-card reveal"><span>🚀</span><h3>Aérospatial</h3><p>Technologies spatiales, satellites et systèmes embarqués.</p></article>
-          <article class="interest-card reveal"><span>🚗</span><h3>Automobile & mobilité</h3><p>Électronique embarquée, électrification et systèmes de contrôle.</p></article>
-          <article class="interest-card reveal"><span>🤖</span><h3>Automatisation & robotique</h3><p>Systèmes intelligents, capteurs et automatisation.</p></article>
-          <article class="interest-card reveal"><span>🌐</span><h3>Réseaux & IoT</h3><p>Objets connectés, communications et cybersécurité OT.</p></article>
+          <article class="interest-card reveal"><span>🚗</span><h3>Automobile &amp; mobilité</h3><p>Électronique embarquée, électrification et systèmes de contrôle.</p></article>
+          <article class="interest-card reveal"><span>🤖</span><h3>Automatisation &amp; robotique</h3><p>Systèmes intelligents, capteurs et automatisation.</p></article>
+          <article class="interest-card reveal"><span>🌐</span><h3>Réseaux &amp; IoT</h3><p>Objets connectés, communications et cybersécurité OT.</p></article>
           <article class="interest-card reveal"><span>💡</span><h3>Innovation</h3><p>Prototypage, nouvelles idées et résolution de problèmes.</p></article>
-          <article class="interest-card reveal"><span>🔬</span><h3>Recherche & apprentissage</h3><p>Découverte de technologies et approfondissement technique.</p></article>
+          <article class="interest-card reveal"><span>🔬</span><h3>Recherche &amp; apprentissage</h3><p>Découverte de technologies et approfondissement technique.</p></article>
         </div>
       </div>
     </section>
 
     <section class="contact-section section-wrap" id="contact">
-      <div class="contact-copy reveal"><p class="eyebrow">07 / ÉCHANGEONS</p><h2>Un projet, une idée<br>ou une <span class="gradient-text">opportunité ?</span></h2><p>Je suis ouvert aux échanges autour du génie électrique, des projets techniques, des collaborations et des opportunités professionnelles.</p><a class="button button-primary" href="mailto:TON-EMAIL@EXEMPLE.COM">M'envoyer un courriel ↗</a></div>
-      <div class="contact-card panel reveal"><p class="eyebrow">CONTACT & RÉSEAUX</p><a class="contact-link" href="mailto:steve-lionel.bouesseu-tchouani.1ens.etsmtl.ca"><span>Courriel</span><b>steve-lionel.bouesseu-tchouani.1ens.etsmtl.ca ↗</b></a><a class="contact-link" href="https://github.com/steve-bouesseu" target="_blank" rel="noopener"><span>GitHub</span><b>steve-bouesseu ↗</b></a><a class="contact-link" href="https://www.linkedin.com/" target="_blank" rel="noopener"><span>LinkedIn</span><b>www.linkedin.com/in/steve-lionel-bouesseu-tchouabi-5133b71a4 ↗</b></a><p class="contact-note">Pense à remplacer l'adresse courriel et le lien LinkedIn par tes coordonnées exactes.</p></div>
+      <div class="contact-copy reveal"><p class="eyebrow">07 / ÉCHANGEONS</p><h2>Un projet, une idée<br>ou une <span class="gradient-text">opportunité ?</span></h2><p>Je suis ouvert aux échanges autour du génie électrique, des projets techniques, des collaborations et des opportunités professionnelles.</p><a class="button button-primary" href="mailto:steve-lionel.bouesseu-tchouabi.1@ens.etsmtl.ca">M'envoyer un courriel ↗</a></div>
+      <div class="contact-card panel reveal">
+        <p class="eyebrow">CONTACT &amp; RÉSEAUX</p>
+        <a class="contact-link" href="mailto:steve-lionel.bouesseu-tchouabi.1@ens.etsmtl.ca"><span>Courriel</span><b>steve-lionel.bouesseu-tchouabi.1@ens.etsmtl.ca ↗</b></a>
+        <a class="contact-link" href="https://github.com/steve-bouesseu" target="_blank" rel="noopener"><span>GitHub</span><b>steve-bouesseu ↗</b></a>
+        <a class="contact-link" href="https://www.linkedin.com/in/steve-lionel-bouesseu-tchouabi-5133b71a4" target="_blank" rel="noopener"><span>LinkedIn</span><b>Steve Lionel Bouesseu Tchouabi ↗</b></a>
+      </div>
     </section>
   </main>
 
