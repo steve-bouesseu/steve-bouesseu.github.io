@@ -1,115 +1,320 @@
-// 1. Filtrage interactif des projets
-function filterProjects(category, clickedButton) {
-    const cards = document.querySelectorAll('.project-card');
-    const buttons = document.querySelectorAll('.filter-btn');
 
-    buttons.forEach(btn => {
-        btn.classList.remove('bg-cyan-500', 'text-slate-950', 'font-bold', 'shadow-lg', 'shadow-cyan-500/25');
-        btn.classList.add('bg-slate-800', 'text-slate-300');
+"use strict";
+
+/* =========================================
+   STEVE BOUESSEU — PORTFOLIO
+   JavaScript principal
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    /* -------------------------------------
+       1. FILTRAGE DES PROJETS
+    ------------------------------------- */
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    function filterProjects(category, clickedButton) {
+
+        filterButtons.forEach(button => {
+            button.classList.remove("active");
+            button.setAttribute("aria-pressed", "false");
+        });
+
+        clickedButton.classList.add("active");
+        clickedButton.setAttribute("aria-pressed", "true");
+
+        projectCards.forEach(card => {
+
+            const categories = (
+                card.dataset.category || ""
+            ).split(/\s+/);
+
+            const isVisible =
+                category === "all" ||
+                categories.includes(category);
+
+            card.hidden = !isVisible;
+
+        });
+    }
+
+    filterButtons.forEach(button => {
+        button.addEventListener("click", () => {
+            filterProjects(button.dataset.filter, button);
+        });
     });
 
-    clickedButton.classList.remove('bg-slate-800', 'text-slate-300');
-    clickedButton.classList.add('bg-cyan-500', 'text-slate-950', 'font-bold', 'shadow-lg', 'shadow-cyan-500/25');
 
-    cards.forEach(card => {
-        const categories = card.getAttribute('data-category');
-        if (category === 'all' || categories.includes(category)) {
-            card.style.display = 'block';
-            setTimeout(() => { card.style.opacity = '1'; }, 50);
-        } else {
-            card.style.display = 'none';
-        }
-    });
-}
+    /* -------------------------------------
+       2. EFFET MACHINE A ECRIRE
+    ------------------------------------- */
 
-document.addEventListener('DOMContentLoaded', () => {
-    // 2. Animation machine à écrire dans la section d'accueil
-    const typingElement = document.getElementById('typing-text');
+    const typingElement = document.getElementById("typing-text");
+
     const phrases = [
         "Conception de PCB sous Altium Designer",
         "Simulation sous LTspice & MATLAB/Simulink",
-        "Modélisation 3D SolidWorks & AutoCAD",
-        "Acquisition & tests automatisés LabVIEW"
+        "Modélisation 3D sous SolidWorks & AutoCAD",
+        "Acquisition de données avec LabVIEW",
+        "Conception de systèmes électroniques"
     ];
-    let phraseIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
 
-    function typeEffect() {
-        if (!typingElement) return;
-        const currentPhrase = phrases[phraseIndex];
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-        if (isDeleting) {
-            typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
-            charIndex--;
+    if (typingElement) {
+
+        if (reducedMotion) {
+
+            typingElement.textContent = phrases[0];
+
         } else {
-            typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
-            charIndex++;
-        }
 
-        let speed = isDeleting ? 35 : 65;
+            let phraseIndex = 0;
+            let charIndex = 0;
+            let deleting = false;
+            let timer;
 
-        if (!isDeleting && charIndex === currentPhrase.length) {
-            speed = 1800; // Pause à la fin du mot
-            isDeleting = true;
-        } else if (isDeleting && charIndex === 0) {
-            isDeleting = false;
-            phraseIndex = (phraseIndex + 1) % phrases.length;
-            speed = 400;
+            function typeEffect() {
+
+                const currentPhrase = phrases[phraseIndex];
+
+                if (deleting) {
+                    charIndex--;
+                } else {
+                    charIndex++;
+                }
+
+                typingElement.textContent =
+                    currentPhrase.substring(0, charIndex);
+
+                let delay = deleting ? 30 : 55;
+
+                if (!deleting && charIndex === currentPhrase.length) {
+
+                    deleting = true;
+                    delay = 1800;
+
+                } else if (deleting && charIndex === 0) {
+
+                    deleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    delay = 400;
+
+                }
+
+                timer = window.setTimeout(typeEffect, delay);
+            }
+
+            typeEffect();
+
+            document.addEventListener("visibilitychange", () => {
+                if (document.hidden) {
+                    clearTimeout(timer);
+                } else {
+                    clearTimeout(timer);
+                    typeEffect();
+                }
+            });
+
         }
-        setTimeout(typeEffect, speed);
     }
-    typeEffect();
 
-    // 3. Zoom plein écran sur les schémas et rendus 3D
-    const modal = document.getElementById('image-modal');
-    const modalImg = document.getElementById('modal-img');
-    const modalCaption = document.getElementById('modal-caption');
 
-    document.querySelectorAll('.zoomable-img').forEach(img => {
-        img.addEventListener('click', () => {
-            modalImg.src = img.src;
-            modalCaption.textContent = img.alt;
-            modal.classList.remove('hidden');
+    /* -------------------------------------
+       3. ZOOM DES IMAGES
+    ------------------------------------- */
+
+    const modal = document.getElementById("image-modal");
+    const modalImg = document.getElementById("modal-img");
+    const modalCaption = document.getElementById("modal-caption");
+    const closeModalButton = document.getElementById("modal-close");
+
+    let previousFocus = null;
+
+    function openModal(image) {
+
+        if (!modal || !modalImg) return;
+
+        previousFocus = image;
+
+        modalImg.src = image.currentSrc || image.src;
+        modalImg.alt = image.alt || "Image du projet";
+
+        if (modalCaption) {
+            modalCaption.textContent =
+                image.alt || "Détail du projet";
+        }
+
+        modal.classList.remove("hidden");
+        modal.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+        closeModalButton?.focus();
+    }
+
+    function closeModal() {
+
+        if (!modal) return;
+
+        modal.classList.add("hidden");
+        modal.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = "";
+
+        modalImg?.removeAttribute("src");
+
+        previousFocus?.focus();
+    }
+
+    document.querySelectorAll(".zoomable-img").forEach(image => {
+
+        image.addEventListener("click", () => {
+            openModal(image);
         });
+
+        image.addEventListener("keydown", event => {
+
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openModal(image);
+            }
+
+        });
+
     });
 
-    if (modal) {
-        modal.addEventListener('click', () => {
-            modal.classList.add('hidden');
+    closeModalButton?.addEventListener("click", closeModal);
+
+    modal?.addEventListener("click", event => {
+
+        if (event.target === modal) {
+            closeModal();
+        }
+
+    });
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+            closeModal();
+        }
+
+    });
+
+
+    /* -------------------------------------
+       4. APPARITION DES SECTIONS
+    ------------------------------------- */
+
+    const reveals = document.querySelectorAll(".reveal");
+
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+
+        reveals.forEach(element => {
+            element.classList.add("active");
         });
+
+    } else {
+
+        const observer = new IntersectionObserver(entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("active");
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px"
+        });
+
+        reveals.forEach(element => {
+            observer.observe(element);
+        });
+
     }
 
-    // 4. Apparition douce des sections au défilement (Scroll Reveal)
-    const reveals = document.querySelectorAll('.reveal');
-    const revealOnScroll = () => {
-        const windowHeight = window.innerHeight;
-        reveals.forEach(el => {
-            const elementTop = el.getBoundingClientRect().top;
-            if (elementTop < windowHeight - 80) {
-                el.classList.add('active');
-            }
-        });
-    };
-    window.addEventListener('scroll', revealOnScroll);
-    revealOnScroll(); // Déclenche au chargement
 
-    // 5. Barre de progression et bouton retour en haut
-    const progressBar = document.getElementById('scroll-progress');
-    const backToTopBtn = document.getElementById('back-to-top');
+    /* -------------------------------------
+       5. PROGRESSION DE DEFILEMENT
+    ------------------------------------- */
 
-    window.addEventListener('scroll', () => {
+    const progressBar = document.getElementById("scroll-progress");
+    const backToTop = document.getElementById("back-to-top");
+
+    let scrollScheduled = false;
+
+    function updateScroll() {
+
         const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-        if (progressBar) progressBar.style.width = scrollPercent + '%';
 
-        if (backToTopBtn) {
-            if (scrollTop > 400) {
-                backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
-            } else {
-                backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
-            }
+        const documentHeight =
+            document.documentElement.scrollHeight -
+            window.innerHeight;
+
+        const percentage = documentHeight > 0
+            ? (scrollTop / documentHeight) * 100
+            : 0;
+
+        if (progressBar) {
+            progressBar.style.width = `${percentage}%`;
         }
+
+        backToTop?.classList.toggle(
+            "is-hidden",
+            scrollTop < 400
+        );
+
+        scrollScheduled = false;
+    }
+
+    window.addEventListener("scroll", () => {
+
+        if (!scrollScheduled) {
+
+            window.requestAnimationFrame(updateScroll);
+            scrollScheduled = true;
+
+        }
+
+    }, { passive: true });
+
+    updateScroll();
+
+
+    /* -------------------------------------
+       6. RETOUR EN HAUT
+    ------------------------------------- */
+
+    backToTop?.addEventListener("click", () => {
+
+        window.scrollTo({
+            top: 0,
+            behavior: reducedMotion ? "instant" : "smooth"
+        });
+
     });
+
+
+    /* -------------------------------------
+       7. ANNEE AUTOMATIQUE
+    ------------------------------------- */
+
+    const yearElement = document.getElementById("current-year");
+
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+
 });
