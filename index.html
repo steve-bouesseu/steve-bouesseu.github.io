@@ -3,143 +3,132 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio — Ingénierie & Génie Électrique</title>
+    <title>Steve Bouesseu — Portfolio Génie Électrique</title>
     <script src="https://tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-slate-950 text-slate-200 font-sans antialiased">
+<body class="text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-slate-950">
+
+    <!-- Barre de progression de lecture -->
+    <div id="scroll-progress"></div>
 
     <!-- Navigation -->
-    <header class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur border-b border-slate-800">
+    <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
         <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-lg font-bold tracking-wider text-white">
-                Steve Lionel <span class="text-cyan-400">Bouesseu Tchouabi</span>
+            <a href="#" class="text-lg font-bold tracking-wider text-white flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+                STEVE <span class="text-cyan-400">BOUESSEU</span>
             </a>
             <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
                 <a href="#projets" class="hover:text-cyan-400 transition">Projets</a>
                 <a href="#competences" class="hover:text-cyan-400 transition">Compétences</a>
                 <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
             </nav>
-            <a href="cv.pdf" target="_blank" class="px-4 py-2 text-sm font-semibold bg-cyan-500 text-slate-950 rounded-lg hover:bg-cyan-400 transition">
+            <a href="cv.pdf" target="_blank" class="px-4 py-2 text-sm font-semibold bg-cyan-500 text-slate-950 rounded-lg hover:bg-cyan-400 transition shadow-lg shadow-cyan-500/20">
                 Télécharger CV
             </a>
         </div>
     </header>
 
-    <!-- Section Hero -->
+    <!-- Section Hero (Accueil) -->
     <section class="max-w-6xl mx-auto px-6 py-20 md:py-28">
-        <p class="text-cyan-400 font-mono text-sm mb-3">GÉNIE ÉLECTRIQUE • CONCEPTION MATÉRIELLE • SYSTÈMES EMBARQUÉS</p>
-        <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight mb-6">
-            Conception de circuits, modélisation et validation système.
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-800/50 text-cyan-400 font-mono text-xs mb-6">
+            <span>●</span> ÉTUDIANT EN GÉNIE ÉLECTRIQUE • ÉTS MONTRÉAL
+        </div>
+        <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight mb-4 leading-tight">
+            Conception matérielle & systèmes embarqués.
         </h1>
-        <p class="text-lg text-slate-400 max-w-2xl mb-8 leading-relaxed">
-            Étudiant / Ingénieur en génie électrique spécialisé dans le routage de cartes électroniques (PCB), l'acquisition de données, la simulation analogique/système et l'intégration électromécanique.
+        <!-- Ligne animée en JavaScript -->
+        <div class="text-xl md:text-2xl font-mono text-cyan-400 h-9 mb-6">
+            <span id="typing-text"></span><span class="typing-cursor"></span>
+        </div>
+        <p class="text-lg text-slate-400 max-w-2xl mb-9 leading-relaxed">
+            Je conçois, simule et valide des systèmes électroniques complets : du schéma électrique et routage de PCB multicouches jusqu'à l'intégration mécanique et l'acquisition de données.
         </p>
         <div class="flex flex-wrap gap-4">
-            <a href="#projets" class="px-6 py-3 bg-cyan-500 text-slate-950 font-semibold rounded-lg hover:bg-cyan-400 transition">
-                Voir mes projets
+            <a href="#projets" class="px-6 py-3 bg-cyan-500 text-slate-950 font-semibold rounded-lg hover:bg-cyan-400 transition shadow-lg shadow-cyan-500/25">
+                Découvrir mes projets
             </a>
-            <a href="https://github.com" target="_blank" class="px-6 py-3 border border-slate-700 text-slate-200 font-semibold rounded-lg hover:border-cyan-400 hover:text-cyan-400 transition">
-                GitHub
+            <a href="https://github.com" target="_blank" class="px-6 py-3 bg-slate-900 border border-slate-700 text-slate-200 font-semibold rounded-lg hover:border-cyan-400 hover:text-cyan-400 transition">
+                Profil GitHub
             </a>
-            <a href="https://linkedin.com" target="_blank" class="px-6 py-3 border border-slate-700 text-slate-200 font-semibold rounded-lg hover:border-cyan-400 hover:text-cyan-400 transition">
-                LinkedIn
+            <a href="#contact" class="px-6 py-3 bg-slate-900 border border-slate-700 text-slate-200 font-semibold rounded-lg hover:border-cyan-400 hover:text-cyan-400 transition">
+                Me contacter
             </a>
         </div>
     </section>
 
-    <!-- Section Projets avec Filtres -->
-    <section id="projets" class="max-w-6xl mx-auto px-6 py-16 border-t border-slate-800">
+    <!-- Section Projets -->
+    <section id="projets" class="max-w-6xl mx-auto px-6 py-16 border-t border-slate-800/80 reveal">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
                 <h2 class="text-3xl font-bold text-white">Projets Techniques</h2>
-                <p class="text-slate-400 mt-2">Sélection de réalisations matérielles, simulations et bancs d'essai.</p>
+                <p class="text-slate-400 mt-2">Cliquez sur un schéma ou un rendu 3D pour l'inspecter en plein écran.</p>
             </div>
             <!-- Boutons de filtre -->
             <div class="flex flex-wrap gap-2" id="filter-buttons">
-                <button onclick="filterProjects('all')" class="filter-btn active px-3 py-1.5 text-xs font-mono rounded bg-cyan-500 text-slate-950 font-bold">Tous</button>
-                <button onclick="filterProjects('altium')" class="filter-btn px-3 py-1.5 text-xs font-mono rounded bg-slate-800 text-slate-300 hover:bg-slate-700">Altium PCB</button>
-                <button onclick="filterProjects('simulation')" class="filter-btn px-3 py-1.5 text-xs font-mono rounded bg-slate-800 text-slate-300 hover:bg-slate-700">LTspice / Simulink</button>
-                <button onclick="filterProjects('cao')" class="filter-btn px-3 py-1.5 text-xs font-mono rounded bg-slate-800 text-slate-300 hover:bg-slate-700">SolidWorks / AutoCAD</button>
-                <button onclick="filterProjects('labview')" class="filter-btn px-3 py-1.5 text-xs font-mono rounded bg-slate-800 text-slate-300 hover:bg-slate-700">LabVIEW</button>
+                <button onclick="filterProjects('all', this)" class="filter-btn px-3.5 py-1.5 text-xs font-mono rounded-lg bg-cyan-500 text-slate-950 font-bold shadow-lg shadow-cyan-500/25 transition">Tous</button>
+                <button onclick="filterProjects('altium', this)" class="filter-btn px-3.5 py-1.5 text-xs font-mono rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Altium PCB</button>
+                <button onclick="filterProjects('simulation', this)" class="filter-btn px-3.5 py-1.5 text-xs font-mono rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition">LTspice / Simulink</button>
+                <button onclick="filterProjects('cao', this)" class="filter-btn px-3.5 py-1.5 text-xs font-mono rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition">SolidWorks / AutoCAD</button>
+                <button onclick="filterProjects('labview', this)" class="filter-btn px-3.5 py-1.5 text-xs font-mono rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 transition">LabVIEW</button>
             </div>
         </div>
 
         <!-- Grille des Projets -->
         <div class="grid md:grid-cols-2 gap-8" id="projects-grid">
 
-            <!-- Projet 1 -->
-            <article class="project-card bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-cyan-500/50 transition" data-category="altium cao">
-                <div class="h-52 bg-slate-800 flex items-center justify-center text-slate-500 font-mono text-sm">
-                    <!-- Remplacer par : <img src="images/pcb-telemetrie.png" alt="PCB Télémétrie" class="w-full h-full object-cover"> -->
-                    [Image : Rendu 3D PCB Altium + Boîtier SolidWorks]
-                    <img src="images/carte2D.png" alt="Schéma électrique Altium" class="zoomable-img w-full h-48 object-contain p-2 group-hover:scale-105 transition duration-300">
-                   
-                </div>
-                <div class="p-6">
-                    <div class="flex flex-wrap gap-2 mb-3">
-                        <span class="px-2.5 py-0.5 text-xs font-mono bg-cyan-950 text-cyan-300 rounded">Altium Designer</span>
-                        <span class="px-2.5 py-0.5 text-xs font-mono bg-slate-800 text-slate-300 rounded">SolidWorks</span>
-                        <span class="px-2.5 py-0.5 text-xs font-mono bg-slate-800 text-slate-300 rounded">Embarqué / RF</span>
+            <!-- Projet 1 : Altium (Pleine largeur avec vos 3 images) -->
+            <article class="project-card md:col-span-2 bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden" data-category="altium cao">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-5 bg-slate-950/70 border-b border-slate-800">
+                    <div class="group relative overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+                        <img src="images/carte2D.png" alt="Routage 2D du PCB sous Altium Designer" class="zoomable-img w-full h-52 object-contain p-3 group-hover:scale-105 transition duration-300">
+                        <span class="block text-center text-xs font-mono text-slate-300 py-2 bg-slate-900 border-t border-slate-800">Vue 2D (Routage)</span>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2">Carte d'acquisition et télémétrie embarquée</h3>
-                    <p class="text-slate-400 text-sm mb-4 leading-relaxed">
-                        Conception du schéma hiérarchique, routage PCB multicouche avec adaptation d'impédance RF, protections ESD et intégration dans un boîtier étanche modélisé sous SolidWorks.
+                    <div class="group relative overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+                        <img src="images/carte3D.png" alt="Rendu 3D du PCB assemblé sous Altium Designer" class="zoomable-img w-full h-52 object-contain p-3 group-hover:scale-105 transition duration-300">
+                        <span class="block text-center text-xs font-mono text-slate-300 py-2 bg-slate-900 border-t border-slate-800">Rendu 3D</span>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-xl border border-slate-800 bg-slate-900">
+                        <img src="images/couche.png" alt="Empilement des couches (Layer Stackup) du PCB" class="zoomable-img w-full h-52 object-contain p-3 group-hover:scale-105 transition duration-300">
+                        <span class="block text-center text-xs font-mono text-slate-300 py-2 bg-slate-900 border-t border-slate-800">Empilement (Layer Stack)</span>
+                    </div>
+                </div>
+
+                <div class="p-6 md:p-8">
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <span class="px-2.5 py-1 text-xs font-mono bg-cyan-950 text-cyan-300 border border-cyan-800/50 rounded-md">Altium Designer</span>
+                        <span class="px-2.5 py-1 text-xs font-mono bg-slate-800 text-slate-300 rounded-md">PCB Multicouche</span>
+                        <span class="px-2.5 py-1 text-xs font-mono bg-slate-800 text-slate-300 rounded-md">Conception Matérielle</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-3">Conception et routage d'une carte électronique multicouche</h3>
+                    <p class="text-slate-400 text-sm mb-5 leading-relaxed">
+                        Réalisation complète sous Altium Designer : saisie du schéma électrique, définition de l'empilement des couches (Layer Stack Manager), placement optimisé des composants, routage des pistes critiques, plans de masse et vérification des règles de fabrication (DRC) jusqu'à la génération des fichiers Gerber.
                     </p>
-                    <a href="projet-telemetrie.html" class="inline-flex items-center text-sm font-semibold text-cyan-400 hover:text-cyan-300">
-                        Consulter l'étude de cas →
-                    </a>
+                    <div class="flex flex-wrap gap-5 text-xs font-mono text-cyan-400">
+                        <span>✓ Schéma & Nomenclature (BOM)</span>
+                        <span>✓ Routage 2D & Vérification DRC</span>
+                        <span>✓ Export STEP / Gerber</span>
+                    </div>
                 </div>
             </article>
 
-            <!-- Projet 2 -->
-            <article class="project-card bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-cyan-500/50 transition" data-category="simulation">
-                <div class="h-52 bg-slate-800 flex items-center justify-center text-slate-500 font-mono text-sm">
-                    [Image : Courbes de réponse LTspice / Modèle Simulink]
+            <!-- Projet 2 : Simulation -->
+            <article class="project-card bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden" data-category="simulation">
+                <div class="h-48 bg-slate-950/70 border-b border-slate-800 flex items-center justify-center text-slate-500 font-mono text-xs px-4 text-center">
+                    [Ajoutez vos captures dans images/simulink.png]
                 </div>
                 <div class="p-6">
                     <div class="flex flex-wrap gap-2 mb-3">
-                        <span class="px-2.5 py-0.5 text-xs font-mono bg-cyan-950 text-cyan-300 rounded">MATLAB / Simulink</span>
-                        <span class="px-2.5 py-0.5 text-xs font-mono bg-slate-800 text-slate-300 rounded">LTspice</span>
+                        <span class="px-2.5 py-1 text-xs font-mono bg-cyan-950 text-cyan-300 border border-cyan-800/50 rounded-md">MATLAB / Simulink</span>
+                        <span class="px-2.5 py-1 text-xs font-mono bg-slate-800 text-slate-300 rounded-md">LTspice</span>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-2">Modélisation et régulation d'un convertisseur DC-DC</h3>
-                    <p class="text-slate-400 text-sm mb-4 leading-relaxed">
-                        Dimensionnement des composants de puissance sous LTspice, analyse de stabilité (diagramme de Bode) et synthèse d'un correcteur PID sous MATLAB/Simulink.
+                    <h3 class="text-xl font-bold text-white mb-2">Modélisation et régulation de systèmes électroniques</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Simulation temporelle et fréquentielle de circuits analogiques et convertisseurs de puissance sous LTspice, et synthèse de lois de commande sous MATLAB/Simulink.
                     </p>
-                    <a href="projet-convertisseur.html" class="inline-flex items-center text-sm font-semibold text-cyan-400 hover:text-cyan-300">
-                        Consulter l'étude de cas →
-                    </a>
                 </div>
             </article>
 
-            <!-- Projet 3 -->
-            <article class="project-card bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-cyan-500/50 transition" data-category="labview">
-                <div class="h-52 bg-slate-800 flex items-center justify-center text-slate-500 font-mono text-sm">
-                    [Image : Face-avant LabVIEW & Diagramme bloc]
-                </div>
-                <div class="p-6">
-                    <div class="flex flex-wrap gap-2 mb-3">
-                        <span class="px-2.5 py-0.5 text-xs font-mono bg-cyan-950 text-cyan-300 rounded">LabVIEW</span>
-                        <span class="px-2.5 py-0.5 text-xs font-mono bg-slate-800 text-slate-300 rounded">Instrumentation</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2">Banc de test automatisé et acquisition temps réel</h3>
-                    <p class="text-slate-400 text-sm mb-4 leading-relaxed">
-                        Développement d'une architecture machine à états sous LabVIEW pour piloter des alimentations programmables, acquérir des capteurs et exporter les rapports d'essais.
-                    </p>
-                    <a href="projet-labview.html" class="inline-flex items-center text-sm font-semibold text-cyan-400 hover:text-cyan-300">
-                        Consulter l'étude de cas →
-                    </a>
-                </div>
-            </article>
-
-            <!-- Projet 4 -->
-            <article class="project-card bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-cyan-500/50 transition" data-category="cao">
-                <div class="h-52 bg-slate-800 flex items-center justify-center text-slate-500 font-mono text-sm">
-                    [Image : Schéma unifilaire AutoCAD Electrical]
-                </div>
-                <div class="p-6">
-                    <div class="flex flex-wrap gap-2 mb-3">
-                        <span class="px-2.5 py-0.5 text-xs font-mono bg-cyan-950 text-cyan-300 rounded">AutoCAD</span>
-                        <span class="px-2.5 py-0.5 text-xs font-mono bg-slate-800 text-slate-300 rounded">Distribution Électrique</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2">Conception d'armoire de commande et schémas unifilaires</h3>
-                    <p class="text-slate-400 text-sm mb-4 leading-relaxed">
+            <!-- Projet 3 : LabVIEW & CAO -->
+            <article class="project-card bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden" data-category="labview cao">
