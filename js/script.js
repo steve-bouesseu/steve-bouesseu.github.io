@@ -1,606 +1,139 @@
-
 "use strict";
 
 document.addEventListener("DOMContentLoaded", () => {
+  const $ = (s, p = document) => p.querySelector(s);
+  const $$ = (s, p = document) => [...p.querySelectorAll(s)];
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("js");
 
-    /* =========================================
-       1. CONFIGURATION GÉNÉRALE
-    ========================================= */
-
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    const $ = (selector, parent = document) =>
-        parent.querySelector(selector);
-
-    const $$ = (selector, parent = document) =>
-        [...parent.querySelectorAll(selector)];
-
-
-    /* =========================================
-       2. MODE SOMBRE / MODE CLAIR
-    ========================================= */
-
-    const themeToggle = $("#theme-toggle");
-    const body = document.body;
-
-    function applyTheme(theme) {
-
-        const isLight = theme === "light";
-
-        body.classList.toggle("light-mode", isLight);
-
-        if (themeToggle) {
-            themeToggle.textContent = isLight ? "☾" : "☀";
-
-            themeToggle.setAttribute(
-                "aria-label",
-                isLight
-                    ? "Passer au mode sombre"
-                    : "Passer au mode clair"
-            );
-
-            themeToggle.setAttribute(
-                "aria-pressed",
-                String(isLight)
-            );
-        }
-
-        const themeColor = $("meta[name='theme-color']");
-
-        if (themeColor) {
-            themeColor.content = isLight ? "#f4f7fb" : "#070d19";
-        }
-
+  /* Thème clair / sombre */
+  const themeToggle = $("#theme-toggle");
+  function applyTheme(theme) {
+    const light = theme === "light";
+    document.body.classList.toggle("light-mode", light);
+    const action = light ? "Mode sombre" : "Mode clair";
+    if (themeToggle) {
+      $(".theme-icon", themeToggle).textContent = light ? "☾" : "☼";
+      $(".theme-label", themeToggle).textContent = action;
+      themeToggle.setAttribute("aria-label", "Activer le " + action.toLowerCase());
     }
+    const meta = $('meta[name="theme-color"]');
+    if (meta) meta.content = light ? "#f4f7fb" : "#08111f";
+  }
+  let theme = "dark";
+  try { theme = localStorage.getItem("portfolio-theme") || theme; } catch {}
+  applyTheme(theme);
+  themeToggle?.addEventListener("click", () => {
+    theme = document.body.classList.contains("light-mode") ? "dark" : "light";
+    applyTheme(theme);
+    try { localStorage.setItem("portfolio-theme", theme); } catch {}
+  });
 
-    let savedTheme = "dark";
+  /* Menu mobile */
+  const menuButton = $("#menu-toggle");
+  const nav = $("#primary-nav");
+  function setMenu(open) {
+    if (!menuButton || !nav) return;
+    nav.classList.toggle("open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+  }
+  menuButton?.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  nav?.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+  window.addEventListener("resize", () => { if (window.innerWidth > 850) setMenu(false); });
 
-    try {
-        const storedTheme = localStorage.getItem("portfolio-theme");
-
-        if (storedTheme === "light" || storedTheme === "dark") {
-            savedTheme = storedTheme;
-        }
-    } catch (error) {
-        console.warn("Stockage du thème indisponible.");
-    }
-
-    applyTheme(savedTheme);
-
-    themeToggle?.addEventListener("click", () => {
-
-        const newTheme = body.classList.contains("light-mode")
-            ? "dark"
-            : "light";
-
-        applyTheme(newTheme);
-
-        try {
-            localStorage.setItem("portfolio-theme", newTheme);
-        } catch (error) {
-            console.warn("Impossible de sauvegarder le thème.");
-        }
-
+  /* Filtres : un projet peut avoir plusieurs catégories, séparées par des espaces */
+  const filters = $$(".filter-btn");
+  filters.forEach(button => button.addEventListener("click", () => {
+    const category = button.dataset.filter;
+    filters.forEach(b => {
+      b.classList.toggle("active", b === button);
+      b.setAttribute("aria-pressed", String(b === button));
     });
-
-
-    /* =========================================
-       3. MENU MOBILE
-    ========================================= */
-
-    const mobileMenuButton = $("#mobile-menu-btn");
-    const mobileMenu = $("#mobile-menu");
-
-    function closeMobileMenu() {
-
-        if (!mobileMenu || !mobileMenuButton) return;
-
-        mobileMenu.classList.add("hidden");
-
-        mobileMenuButton.textContent = "☰";
-        mobileMenuButton.setAttribute("aria-expanded", "false");
-        mobileMenuButton.setAttribute(
-            "aria-label",
-            "Ouvrir le menu"
-        );
-
-    }
-
-    mobileMenuButton?.addEventListener("click", () => {
-
-        if (!mobileMenu) return;
-
-        const isOpening = mobileMenu.classList.contains("hidden");
-
-        mobileMenu.classList.toggle("hidden");
-
-        mobileMenuButton.textContent = isOpening ? "✕" : "☰";
-
-        mobileMenuButton.setAttribute(
-            "aria-expanded",
-            String(isOpening)
-        );
-
-        mobileMenuButton.setAttribute(
-            "aria-label",
-            isOpening ? "Fermer le menu" : "Ouvrir le menu"
-        );
-
+    $$(".project-card").forEach(card => {
+      const list = (card.dataset.category || "").split(/\s+/);
+      card.hidden = category !== "all" && !list.includes(category);
+      card.classList.add("is-visible");
     });
+  }));
 
-    $$(".mobile-link").forEach(link => {
-        link.addEventListener("click", closeMobileMenu);
+  /* Texte animé : les phrases se modifient dans l'attribut data-phrases du HTML */
+  const typing = $("#typing-text");
+  const phrases = (typing?.dataset.phrases || "").split("|").filter(Boolean);
+  if (typing && phrases.length && !reducedMotion) {
+    let p = 0, c = 0, deleting = false;
+    (function type() {
+      c += deleting ? -1 : 1;
+      typing.textContent = phrases[p].slice(0, c);
+      let delay = deleting ? 30 : 55;
+      if (!deleting && c >= phrases[p].length) { deleting = true; delay = 1600; }
+      else if (deleting && c <= 0) { deleting = false; p = (p + 1) % phrases.length; delay = 400; }
+      setTimeout(type, delay);
+    })();
+  }
+
+  /* Images manquantes */
+  $$(".project-card img").forEach(img => {
+    const fail = () => {
+      const box = document.createElement("div");
+      box.className = "media-placeholder";
+      box.textContent = "Illustration à venir";
+      img.replaceWith(box);
+    };
+    if (img.complete && !img.naturalWidth) fail();
+    else img.addEventListener("error", fail);
+  });
+
+  /* Agrandissement des images */
+  const dialog = document.createElement("dialog");
+  dialog.className = "lightbox";
+  dialog.innerHTML = '<button type="button" aria-label="Fermer">✕</button><img alt=""><p></p>';
+  document.body.append(dialog);
+  dialog.addEventListener("click", e => {
+    if (e.target === dialog || e.target.closest("button")) dialog.close();
+  });
+  $$(".project-card img").forEach(img => {
+    img.tabIndex = 0;
+    img.setAttribute("role", "button");
+    const open = () => {
+      $("img", dialog).src = img.src;
+      $("img", dialog).alt = img.alt;
+      $("p", dialog).textContent = img.alt;
+      dialog.showModal();
+    };
+    img.addEventListener("click", open);
+    img.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); }
     });
-
-    // Fermer le menu lors du passage à la version ordinateur.
-    window.addEventListener("resize", () => {
-        if (window.innerWidth > 768) {
-            closeMobileMenu();
-        }
-    });
-
-
-    /* =========================================
-       4. FILTRAGE DES PROJETS
-    ========================================= */
-
-    const filterButtons = $$(".filter-btn");
-    const projectCards = $$(".project-card");
-
-    filterButtons.forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            const category = button.dataset.filter || "all";
-
-            filterButtons.forEach(btn => {
-                btn.classList.remove("active");
-                btn.setAttribute("aria-pressed", "false");
-            });
-
-            button.classList.add("active");
-            button.setAttribute("aria-pressed", "true");
-
-            projectCards.forEach(card => {
-
-                const categories = (
-                    card.dataset.category || ""
-                ).split(/\s+/);
-
-                const shouldShow =
-                    category === "all" ||
-                    categories.includes(category);
-
-                card.hidden = !shouldShow;
-
-            });
-
-        });
-
-    });
-
-
-    /* =========================================
-       5. ANIMATION DU TEXTE D'ACCUEIL
-    ========================================= */
-
-    const typingElement = $("#typing-text");
-
-    const phrases = [
-        "Conception de PCB sous Altium Designer",
-        "Simulation sous LTspice et MATLAB",
-        "Modélisation 3D sous SolidWorks",
-        "Instrumentation avec LabVIEW",
-        "Systèmes embarqués et IoT",
-        "Automatisation et réseaux industriels"
-    ];
-
-    if (typingElement) {
-
-        if (reducedMotion) {
-
-            typingElement.textContent = phrases[0];
-
-        } else {
-
-            let phraseIndex = 0;
-            let charIndex = 0;
-            let deleting = false;
-            let typingTimer;
-
-            function typeEffect() {
-
-                if (document.hidden) return;
-
-                const currentPhrase = phrases[phraseIndex];
-
-                typingElement.textContent =
-                    currentPhrase.substring(0, charIndex);
-
-                if (!deleting) {
-
-                    charIndex++;
-
-                    if (charIndex > currentPhrase.length) {
-
-                        deleting = true;
-
-                        typingTimer = setTimeout(typeEffect, 1600);
-                        return;
-
-                    }
-
-                } else {
-
-                    charIndex--;
-
-                    if (charIndex < 0) {
-
-                        charIndex = 0;
-                        deleting = false;
-
-                        phraseIndex =
-                            (phraseIndex + 1) % phrases.length;
-
-                        typingTimer = setTimeout(typeEffect, 400);
-                        return;
-
-                    }
-
-                }
-
-                typingTimer = setTimeout(
-                    typeEffect,
-                    deleting ? 30 : 55
-                );
-
-            }
-
-            typeEffect();
-
-            document.addEventListener("visibilitychange", () => {
-
-                clearTimeout(typingTimer);
-
-                if (!document.hidden) {
-                    typeEffect();
-                }
-
-            });
-
-        }
-
-    }
-
-
-    /* =========================================
-       6. GESTION DES IMAGES
-    ========================================= */
-
-    $$(".project-image img").forEach(image => {
-
-        const container = image.closest(".project-image");
-
-        function showImagePlaceholder() {
-
-            if (!container) return;
-
-            image.style.display = "none";
-
-            container.classList.add("project-placeholder");
-
-            // Ne pas créer deux placeholders.
-            if ($(".placeholder-content", container)) return;
-
-            const placeholder = document.createElement("div");
-            placeholder.className = "placeholder-content";
-
-            const title = document.createElement("span");
-            title.textContent = "Illustration à ajouter";
-
-            const description = document.createElement("small");
-            description.textContent = "Capture du projet prochainement";
-
-            placeholder.append(title, description);
-            container.appendChild(placeholder);
-
-        }
-
-        image.addEventListener("error", showImagePlaceholder);
-
-        if (image.complete && image.naturalWidth === 0) {
-            showImagePlaceholder();
-        }
-
-    });
-
-
-    /* =========================================
-       7. ZOOM DES IMAGES
-    ========================================= */
-
-    const modal = $("#image-modal");
-    const modalImg = $("#modal-img");
-    const modalCaption = $("#modal-caption");
-    const modalClose = $("#modal-close");
-
-    let previousFocus = null;
-
-    function openModal(image) {
-
-        if (!modal || !modalImg) return;
-
-        previousFocus = image;
-
-        modalImg.src = image.currentSrc || image.src;
-        modalImg.alt = image.alt || "Image du projet";
-
-        if (modalCaption) {
-            modalCaption.textContent =
-                image.alt || "Détail du projet";
-        }
-
-        modal.classList.remove("hidden");
-        modal.setAttribute("aria-hidden", "false");
-
-        document.body.style.overflow = "hidden";
-
-        modalClose?.focus();
-
-    }
-
-    function closeModal() {
-
-        if (!modal) return;
-
-        modal.classList.add("hidden");
-        modal.setAttribute("aria-hidden", "true");
-
-        document.body.style.overflow = "";
-
-        if (modalImg) {
-            modalImg.removeAttribute("src");
-        }
-
-        previousFocus?.focus();
-        previousFocus = null;
-
-    }
-
-    $$(".zoomable-img").forEach(image => {
-
-        image.setAttribute("tabindex", "0");
-        image.setAttribute("role", "button");
-        image.setAttribute(
-            "aria-label",
-            "Agrandir : " + (image.alt || "image du projet")
-        );
-
-        image.addEventListener("click", () => {
-
-            if (image.naturalWidth > 0) {
-                openModal(image);
-            }
-
-        });
-
-        image.addEventListener("keydown", event => {
-
-            if (event.key === "Enter" || event.key === " ") {
-
-                event.preventDefault();
-
-                if (image.naturalWidth > 0) {
-                    openModal(image);
-                }
-
-            }
-
-        });
-
-    });
-
-    modalClose?.addEventListener("click", closeModal);
-
-    modal?.addEventListener("click", event => {
-
-        if (event.target === modal) {
-            closeModal();
-        }
-
-    });
-
-    document.addEventListener("keydown", event => {
-
-        if (
-            event.key === "Escape" &&
-            modal &&
-            !modal.classList.contains("hidden")
-        ) {
-            closeModal();
-        }
-
-    });
-
-
-    /* =========================================
-       8. ANIMATION DES SECTIONS
-    ========================================= */
-
-    const revealElements = $$(".reveal");
-
-    if (
-        reducedMotion ||
-        !("IntersectionObserver" in window)
-    ) {
-
-        revealElements.forEach(element => {
-            element.classList.add("active");
-        });
-
-    } else {
-
-        const revealObserver = new IntersectionObserver(
-            entries => {
-
-                entries.forEach(entry => {
-
-                    if (entry.isIntersecting) {
-
-                        entry.target.classList.add("active");
-
-                        revealObserver.unobserve(entry.target);
-
-                    }
-
-                });
-
-            },
-            {
-                threshold: 0.10,
-                rootMargin: "0px 0px -40px 0px"
-            }
-        );
-
-        revealElements.forEach(element => {
-            revealObserver.observe(element);
-        });
-
-    }
-
-
-    /* =========================================
-       9. BARRE DE PROGRESSION
-    ========================================= */
-
-    const progressBar = $("#scroll-progress");
-    const backToTop = $("#back-to-top");
-
-    let scrollScheduled = false;
-
-    function updateScroll() {
-
-        const scrollTop = window.scrollY;
-
-        const scrollHeight =
-            document.documentElement.scrollHeight -
-            window.innerHeight;
-
-        const percentage = scrollHeight > 0
-            ? (scrollTop / scrollHeight) * 100
-            : 0;
-
-        if (progressBar) {
-            progressBar.style.width = percentage + "%";
-        }
-
-        backToTop?.classList.toggle(
-            "is-hidden",
-            scrollTop < 400
-        );
-
-        scrollScheduled = false;
-
-    }
-
-    window.addEventListener("scroll", () => {
-
-        if (!scrollScheduled) {
-
-            window.requestAnimationFrame(updateScroll);
-
-            scrollScheduled = true;
-
-        }
-
-    }, { passive: true });
-
-    updateScroll();
-
-
-    /* =========================================
-       10. RETOUR EN HAUT
-    ========================================= */
-
-    backToTop?.addEventListener("click", () => {
-
-        window.scrollTo({
-            top: 0,
-            behavior: reducedMotion ? "auto" : "smooth"
-        });
-
-    });
-
-
-    /* =========================================
-       11. ANNÉE AUTOMATIQUE
-    ========================================= */
-
-    const yearElement = $("#current-year");
-
-    if (yearElement) {
-        yearElement.textContent = new Date().getFullYear();
-    }
-
-
-    /* =========================================
-       12. NAVIGATION ET ANCRES
-    ========================================= */
-
-    $$('a[href^="#"]').forEach(link => {
-
-        link.addEventListener("click", event => {
-
-            const targetId = link.getAttribute("href");
-
-            if (!targetId || targetId === "#") return;
-
-            const target = $(targetId);
-
-            if (!target) return;
-
-            event.preventDefault();
-
-            target.scrollIntoView({
-                behavior: reducedMotion ? "auto" : "smooth",
-                block: "start"
-            });
-
-            // Mettre à jour l'adresse sans recharger la page.
-            history.replaceState(null, "", targetId);
-
-        });
-
-    });
-
-
-    /* =========================================
-       13. LECTEURS VIDÉO
-    ========================================= */
-
-    $$("video").forEach(video => {
-
-        video.setAttribute("playsinline", "");
-        video.setAttribute("preload", "metadata");
-
-        // Éviter le démarrage automatique avec le son.
-        if (!video.hasAttribute("autoplay")) {
-            video.pause();
-        }
-
-    });
-
-
-    /* =========================================
-       14. INITIALISATION
-    ========================================= */
-
-    closeMobileMenu();
-
-    console.log(
-        "Portfolio Steve Bouesseu : JavaScript chargé avec succès."
-    );
-
+  });
+
+  /* Apparition des blocs */
+  const reveals = $$(".reveal");
+  if (reducedMotion || !("IntersectionObserver" in window)) {
+    reveals.forEach(el => el.classList.add("is-visible"));
+  } else {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    }), { threshold: 0.05 });
+    reveals.forEach(el => observer.observe(el));
+  }
+
+  /* Progression et retour en haut */
+  const progress = $("#scroll-progress");
+  const backToTop = $("#back-to-top");
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress) progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + "%";
+    backToTop?.classList.toggle("visible", window.scrollY > 400);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  backToTop?.addEventListener("click", () =>
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" }));
+
+  const year = $("#current-year");
+  if (year) year.textContent = new Date().getFullYear();
 });
