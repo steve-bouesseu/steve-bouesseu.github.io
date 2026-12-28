@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio — Ingénierie & Génie Électrique</title>
+    <script src="https://tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased">
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur border-b border-slate-800">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-lg font-bold tracking-wider text-white">
+                PRÉNOM <span class="text-cyan-400">NOM</span>
+            </a>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
+                <a href="#projets" class="hover:text-cyan-400 transition">Projets</a>
+                <a href="#competences" class="hover:text-cyan-400 transition">Compétences</a>
+                <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
+            </nav>
+            <a href="cv.pdf" target="_blank" class="px-4 py-2 text-sm font-semibold bg-cyan-500 text-slate-950 rounded-lg hover:bg-cyan-400 transition">
+                Télécharger CV
+            </a>
+        </div>
+    </header>
+
+    <!-- Section Hero -->
+    <section class="max-w-6xl mx-auto px-6 py-20 md:py-28">
+        <p class="text-cyan-400 font-mono text-sm mb-3">GÉNIE ÉLECTRIQUE • CONCEPTION MATÉRIELLE • SYSTÈMES EMBARQUÉS</p>
+        <h1 class="text-4xl md:text-6xl font-extrabold text-white tracking-tight mb-6">
+            Conception de circuits, modélisation et validation système.
+        </h1>
+        <p class="text-lg text-slate-400 max-w-2xl mb-8 leading-relaxed">
+            Étudiant / Ingénieur en génie électrique spécialisé dans le routage de cartes électroniques (PCB), l'acquisition de données, la simulation analogique/système et l'intégration électromécanique.
+        </p>
+        <div class="flex flex-wrap gap-4">
+            <a href="#projets" class="px-6 py-3 bg-cyan-500 text-slate-950 font-semibold rounded-lg hover:bg-cyan-400 transition">
+                Voir mes projets
+            </a>
+            <a href="https://github.com" target="_blank" class="px-6 py-3 border border-slate-700 text-slate-200 font-semibold rounded-lg hover:border-cyan-400 hover:text-cyan-400 transition">
+                GitHub
+            </a>
+            <a href="https://linkedin.com" target="_blank" class="px-6 py-3 border border-slate-700 text-slate-200 font-semibold rounded-lg hover:border-cyan-400 hover:text-cyan-400 transition">
+                LinkedIn
+            </a>
+        </div>
+    </section>
+
+    <!-- Section Projets avec Filtres -->
+    <section id="projets" class="max-w-6xl mx-auto px-6 py-16 border-t border-slate-800">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+                <h2 class="text-3xl font-bold text-white">Projets Techniques</h2>
+                <p class="text-slate-400 mt-2">Sélection de réalisations matérielles, simulations et bancs d'essai.</p>
+            </div>
+            <!-- Boutons de filtre -->
+            <div class="flex flex-wrap gap-2" id="filter-buttons">
+                <button onclick="filterProjects('all')" class="filter-btn active px-3 py-1.5 text-xs font-mono rounded bg-cyan-500 text-slate-950 font-bold">Tous</button>
+                <button onclick="filterProjects('altium')" class="filter-btn px-3 py-1.5 text-xs font-mono rounded bg-slate-800 text-slate-300 hover:bg-slate-700">Altium PCB</button>
+                <button onclick="filterProjects('simulation')" class="filter-btn px-3 py-1.5 text-xs font-mono rounded bg-slate-800 text-slate-300 hover:bg-slate-700">LTspice / Simulink</button>
+                <button onclick="filterProjects('cao')" class="filter-btn px-3 py-1.5 text-xs font-mono rounded bg-slate-800 text-slate-300 hover:bg-slate-700">SolidWorks / AutoCAD</button>
+                <button onclick="filterProjects('labview')" class="filter-btn px-3 py-1.5 text-xs font-mono rounded bg-slate-800 text-slate-300 hover:bg-slate-700">LabVIEW</button>
+            </div>
+        </div>
+
+        <!-- Grille des Projets -->
+        <div class="grid md:grid-cols-2 gap-8" id="projects-grid">
+
+            <!-- Projet 1 -->
+            <article class="project-card bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-cyan-500/50 transition" data-category="altium cao">
+                <div class="h-52 bg-slate-800 flex items-center justify-center text-slate-500 font-mono text-sm">
+                    <!-- Remplacer par : <img src="images/pcb-telemetrie.png" alt="PCB Télémétrie" class="w-full h-full object-cover"> -->
+                    [Image : Rendu 3D PCB Altium + Boîtier SolidWorks]
+                </div>
+                <div class="p-6">
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <span class="px-2.5 py-0.5 text-xs font-mono bg-cyan-950 text-cyan-300 rounded">Altium Designer</span>
+                        <span class="px-2.5 py-0.5 text-xs font-mono bg-slate-800 text-slate-300 rounded">SolidWorks</span>
+                        <span class="px-2.5 py-0.5 text-xs font-mono bg-slate-800 text-slate-300 rounded">Embarqué / RF</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Carte d'acquisition et télémétrie embarquée</h3>
+                    <p class="text-slate-400 text-sm mb-4 leading-relaxed">
+                        Conception du schéma hiérarchique, routage PCB multicouche avec adaptation d'impédance RF, protections ESD et intégration dans un boîtier étanche modélisé sous SolidWorks.
+                    </p>
+                    <a href="projet-telemetrie.html" class="inline-flex items-center text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+                        Consulter l'étude de cas →
+                    </a>
+                </div>
+            </article>
+
+            <!-- Projet 2 -->
+            <article class="project-card bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-cyan-500/50 transition" data-category="simulation">
+                <div class="h-52 bg-slate-800 flex items-center justify-center text-slate-500 font-mono text-sm">
+                    [Image : Courbes de réponse LTspice / Modèle Simulink]
+                </div>
+                <div class="p-6">
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <span class="px-2.5 py-0.5 text-xs font-mono bg-cyan-950 text-cyan-300 rounded">MATLAB / Simulink</span>
+                        <span class="px-2.5 py-0.5 text-xs font-mono bg-slate-800 text-slate-300 rounded">LTspice</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Modélisation et régulation d'un convertisseur DC-DC</h3>
+                    <p class="text-slate-400 text-sm mb-4 leading-relaxed">
+                        Dimensionnement des composants de puissance sous LTspice, analyse de stabilité (diagramme de Bode) et synthèse d'un correcteur PID sous MATLAB/Simulink.
+                    </p>
+                    <a href="projet-convertisseur.html" class="inline-flex items-center text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+                        Consulter l'étude de cas →
+                    </a>
+                </div>
+            </article>
+
+            <!-- Projet 3 -->
+            <article class="project-card bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-cyan-500/50 transition" data-category="labview">
+                <div class="h-52 bg-slate-800 flex items-center justify-center text-slate-500 font-mono text-sm">
+                    [Image : Face-avant LabVIEW & Diagramme bloc]
+                </div>
+                <div class="p-6">
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <span class="px-2.5 py-0.5 text-xs font-mono bg-cyan-950 text-cyan-300 rounded">LabVIEW</span>
+                        <span class="px-2.5 py-0.5 text-xs font-mono bg-slate-800 text-slate-300 rounded">Instrumentation</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Banc de test automatisé et acquisition temps réel</h3>
+                    <p class="text-slate-400 text-sm mb-4 leading-relaxed">
+                        Développement d'une architecture machine à états sous LabVIEW pour piloter des alimentations programmables, acquérir des capteurs et exporter les rapports d'essais.
+                    </p>
+                    <a href="projet-labview.html" class="inline-flex items-center text-sm font-semibold text-cyan-400 hover:text-cyan-300">
+                        Consulter l'étude de cas →
+                    </a>
+                </div>
+            </article>
+
+            <!-- Projet 4 -->
+            <article class="project-card bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-cyan-500/50 transition" data-category="cao">
+                <div class="h-52 bg-slate-800 flex items-center justify-center text-slate-500 font-mono text-sm">
+                    [Image : Schéma unifilaire AutoCAD Electrical]
+                </div>
+                <div class="p-6">
+                    <div class="flex flex-wrap gap-2 mb-3">
+                        <span class="px-2.5 py-0.5 text-xs font-mono bg-cyan-950 text-cyan-300 rounded">AutoCAD</span>
+                        <span class="px-2.5 py-0.5 text-xs font-mono bg-slate-800 text-slate-300 rounded">Distribution Électrique</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Conception d'armoire de commande et schémas unifilaires</h3>
+                    <p class="text-slate-400 text-sm mb-4 leading-relaxed">
