@@ -1,42 +1,353 @@
-/* 1. Arrière-plan grille technique (ambiance PCB / CAO) */
-body {
-    background-color: #020617;
-    background-image: 
-        linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
-    background-size: 40px 40px;
+
+/* =========================================
+   STEVE BOUESSEU — PORTFOLIO
+   Design system & styles principaux
+========================================= */
+
+:root {
+    --bg-primary: #070d19;
+    --bg-secondary: #0d1728;
+    --bg-card: rgba(15, 27, 46, 0.88);
+    --border: rgba(148, 163, 184, 0.15);
+
+    --accent: #22d3ee;
+    --accent-hover: #67e8f9;
+    --blue: #3b82f6;
+
+    --text-primary: #f1f5f9;
+    --text-secondary: #a3b2c7;
+    --text-muted: #718096;
+
+    --radius: 18px;
+    --transition: 0.3s ease;
 }
 
-/* 2. Barre de progression de lecture tout en haut */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-primary);
+    background-image:
+        linear-gradient(
+            rgba(34, 211, 238, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(34, 211, 238, 0.035) 1px,
+            transparent 1px
+        );
+    background-size: 42px 42px;
+    color: var(--text-primary);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+::selection {
+    background: var(--accent);
+    color: #020617;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+/* =========================================
+   BARRE DE PROGRESSION
+========================================= */
+
 #scroll-progress {
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0 auto auto 0;
     height: 3px;
-    background: linear-gradient(90deg, #06b6d4, #3b82f6);
-    width: 0%;
-    z-index: 60;
-    transition: width 0.1s ease-out;
+    width: 0;
+    background: linear-gradient(
+        90deg,
+        var(--accent),
+        var(--blue)
+    );
+    z-index: 100;
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
 }
 
-/* 3. Cartes de projets interactives */
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(7, 13, 25, 0.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    transition: color var(--transition);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+    color: var(--accent);
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(34, 211, 238, 0.07);
+    filter: blur(110px);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 15px;
+    border: 1px solid rgba(34, 211, 238, 0.25);
+    border-radius: 50px;
+    background: rgba(8, 145, 178, 0.10);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 6vw, 4.7rem);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    font-weight: 800;
+}
+
+.gradient-text {
+    background: linear-gradient(
+        100deg,
+        #22d3ee,
+        #60a5fa,
+        #a5f3fc
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.typing-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-left: 5px;
+    background: var(--accent);
+    vertical-align: middle;
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* =========================================
+   BOUTONS
+========================================= */
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 23px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #06111e;
+    font-weight: 700;
+    transition: var(--transition);
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(34, 211, 238, 0.2);
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 23px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text-primary);
+    transition: var(--transition);
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.section {
+    padding: 95px 0;
+    border-top: 1px solid var(--border);
+}
+
+.section-label {
+    color: var(--accent);
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 800;
+    color: white;
+    line-height: 1.2;
+}
+
+/* =========================================
+   CARTES PROJETS
+========================================= */
+
 .project-card {
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), 
-                border-color 0.3s ease, 
-                box-shadow 0.3s ease;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
 }
 
 .project-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(34, 211, 238, 0.6);
-    box-shadow: 0 15px 35px -10px rgba(34, 211, 238, 0.2);
+    transform: translateY(-7px);
+    border-color: rgba(34, 211, 238, 0.55);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
 }
 
-/* 4. Animation d'apparition douce au défilement */
+.project-card img {
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.04);
+}
+
+.project-image {
+    overflow: hidden;
+    background: #080f1d;
+}
+
+.zoomable-img {
+    cursor: zoom-in;
+}
+
+.project-tag {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(34, 211, 238, 0.2);
+    background: rgba(8, 145, 178, 0.12);
+    color: var(--accent);
+    font-size: 11px;
+    font-family: monospace;
+}
+
+/* =========================================
+   FILTRES
+========================================= */
+
+.filter-btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: #111c30;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.filter-btn.active {
+    background: var(--accent);
+    color: #06111e;
+    border-color: var(--accent);
+    font-weight: 700;
+}
+
+/* =========================================
+   COMPETENCES
+========================================= */
+
+.skill-card {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: rgba(15, 27, 46, 0.65);
+    transition: var(--transition);
+}
+
+.skill-card:hover {
+    border-color: rgba(34, 211, 238, 0.45);
+    transform: translateY(-4px);
+}
+
+.skill-icon {
+    color: var(--accent);
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+/* =========================================
+   ANIMATIONS AU DEFILEMENT
+========================================= */
+
 .reveal {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    transform: translateY(22px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
 }
 
 .reveal.active {
@@ -44,14 +355,55 @@ body {
     transform: translateY(0);
 }
 
-/* 5. Curseur loupe et fenêtre d'agrandissement des schémas */
-.zoomable-img {
-    cursor: zoom-in;
-}
+/* =========================================
+   MODALE IMAGES
+========================================= */
 
 #image-modal {
-    backdrop-filter: blur(8px);
-    animation: fadeIn 0.2s ease-out;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: rgba(2, 6, 23, 0.94);
+    backdrop-filter: blur(12px);
+    animation: fadeIn 0.2s ease;
+}
+
+#image-modal.hidden {
+    display: none;
+}
+
+#modal-img {
+    display: block;
+    max-width: 90vw;
+    max-height: 78vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.5);
+}
+
+#modal-caption {
+    margin-top: 15px;
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 13px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: #111c30;
+    color: white;
+    cursor: pointer;
+    font-size: 23px;
 }
 
 @keyframes fadeIn {
@@ -59,18 +411,76 @@ body {
     to { opacity: 1; }
 }
 
-/* 6. Curseur clignotant pour le texte animé */
-.typing-cursor {
-    display: inline-block;
-    width: 2px;
-    height: 1.1em;
-    background-color: #22d3ee;
-    margin-left: 4px;
-    vertical-align: middle;
-    animation: blink 0.8s infinite;
+/* =========================================
+   RETOUR EN HAUT
+========================================= */
+
+#back-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 40;
+    width: 46px;
+    height: 46px;
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    border-radius: 12px;
+    background: #0d1728;
+    color: var(--accent);
+    cursor: pointer;
+    transition: var(--transition);
 }
 
-@keyframes blink {
-    0%, 50% { opacity: 1; }
-    51%, 100% { opacity: 0; }
+#back-to-top:hover {
+    background: var(--accent);
+    color: #06111e;
+}
+
+#back-to-top.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+}
+
+/* =========================================
+   ACCESSIBILITE ET RESPONSIVE
+========================================= */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+    .section {
+        padding: 65px 0;
+    }
+
+    .hero-title {
+        letter-spacing: -1px;
+    }
+
+    .project-card:hover {
+        transform: none;
+    }
+
+    #modal-img {
+        max-width: 96vw;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }
