@@ -12,21 +12,37 @@
     <!-- Barre de progression de lecture -->
     <div id="scroll-progress"></div>
 
-    <!-- Navigation -->
-    <header class="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#" class="text-lg font-bold tracking-wider text-white flex items-center gap-2">
+    <!-- Navigation Responsive -->
+    <header class="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-base sm:text-lg font-bold tracking-wider text-white flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
                 STEVE <span class="text-cyan-400">BOUESSEU</span>
             </a>
+
+            <!-- Menu ordinateur -->
             <nav class="hidden md:flex space-x-8 text-sm font-medium text-slate-400">
                 <a href="#projets" class="hover:text-cyan-400 transition">Projets</a>
                 <a href="#competences" class="hover:text-cyan-400 transition">Compétences</a>
                 <a href="#contact" class="hover:text-cyan-400 transition">Contact</a>
             </nav>
-            <a href="cv.pdf" target="_blank" class="px-4 py-2 text-sm font-semibold bg-cyan-500 text-slate-950 rounded-lg hover:bg-cyan-400 transition shadow-lg shadow-cyan-500/20">
-                Télécharger CV
-            </a>
+
+            <div class="flex items-center gap-3">
+                <a href="cv.pdf" target="_blank" class="px-3 sm:px-4 py-2 text-xs sm:text-sm font-semibold bg-cyan-500 text-slate-950 rounded-lg hover:bg-cyan-400 transition shadow-lg shadow-cyan-500/20">
+                    Télécharger CV
+                </a>
+                <!-- Bouton menu téléphone -->
+                <button id="mobile-menu-btn" aria-label="Ouvrir le menu" class="md:hidden p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-cyan-400">
+                    ☰
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu déroulant sur téléphone -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-6 py-4 space-y-3 text-sm font-medium">
+            <a href="#projets" class="mobile-link block text-slate-300 hover:text-cyan-400">Projets</a>
+            <a href="#competences" class="mobile-link block text-slate-300 hover:text-cyan-400">Compétences</a>
+            <a href="#contact" class="mobile-link block text-slate-300 hover:text-cyan-400">Contact</a>
         </div>
     </header>
 
@@ -120,15 +136,3 @@
                 </div>
                 <div class="p-6">
                     <div class="flex flex-wrap gap-2 mb-3">
-                        <span class="px-2.5 py-1 text-xs font-mono bg-cyan-950 text-cyan-300 border border-cyan-800/50 rounded-md">MATLAB / Simulink</span>
-                        <span class="px-2.5 py-1 text-xs font-mono bg-slate-800 text-slate-300 rounded-md">LTspice</span>
-                    </div>
-                    <h3 class="text-xl font-bold text-white mb-2">Modélisation et régulation de systèmes électroniques</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">
-                        Simulation temporelle et fréquentielle de circuits analogiques et convertisseurs de puissance sous LTspice, et synthèse de lois de commande sous MATLAB/Simulink.
-                    </p>
-                </div>
-            </article>
-
-            <!-- Projet 3 : LabVIEW & CAO -->
-            <article class="project-card bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden" data-category="labview cao">
